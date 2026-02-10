@@ -31,7 +31,7 @@ jobs:
             ${{ runner.os }}-m2-
 
       - name: Build with Maven (skip tests)
-        run: ./mvnw -B -DskipTests clean package
+        run: mvn -B -DskipTests clean package
 
       - name: Verify package exists
         run: ls -la target || true
