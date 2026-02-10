@@ -1,0 +1,55 @@
+﻿<div class="navbar" th:fragment="navbar">
+    <h2><a href="/home" style="color: inherit; text-decoration: none;">SmartCity Delhi</a></h2>
+    <nav class="nav-links">
+        <a href="/home">Home</a>
+
+        <div class="nav-dropdown">
+            <button class="nav-trigger" type="button">Zones ▼</button>
+            <div class="dropdown-menu">
+                <div class="dropdown-group">
+                    <span class="dropdown-header">Delhi (Core)</span>
+                    <a href="/delhi/old-delhi">Old Delhi</a>
+                    <a href="/delhi/south-delhi">South Delhi</a>
+                    <a href="/delhi/north-delhi">North Delhi</a>
+                    <a href="/delhi/new-delhi">New Delhi</a>
+                </div>
+                <div class="dropdown-group">
+                    <span class="dropdown-header">Delhi Commuter Belt (NCR)</span>
+                    <a href="/delhi/noida">Noida</a>
+                    <a href="/delhi/greater-noida">Greater Noida</a>
+                    <a href="/delhi/ghaziabad">Ghaziabad</a>
+                    <a href="/delhi/faridabad">Faridabad</a>
+                    <a href="/delhi/gurgaon">Gurgaon</a>
+                </div>
+            </div>
+        </div>
+
+        <a href="/budget-finds">Budget Finds ✨</a>
+        <a href="/commute">Commute 🚇</a>
+        <a href="/new-to-city">New to the City 🧭</a>
+
+        <div class="nav-dropdown">
+            <button class="nav-trigger" type="button">Explore ▼</button>
+            <div class="dropdown-menu">
+                <div class="dropdown-group">
+                    <span class="dropdown-header">Explore Delhi</span>
+                    <a href="/delhi">All Zones</a>
+                    <a href="/hotels">Hotels</a>
+                </div>
+            </div>
+        </div>
+
+        <a href="/search">Search</a>
+
+        <div class="nav-dropdown">
+            <button class="nav-trigger" type="button">User ▼</button>
+            <div class="dropdown-menu">
+                <div class="dropdown-group">
+                    <a href="/account">Account</a>
+                    <a href="/login">Login</a>
+                    <a href="/logout">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+</div>

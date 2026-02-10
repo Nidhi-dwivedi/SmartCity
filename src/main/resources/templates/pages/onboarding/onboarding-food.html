@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Eat Cheap in Delhi - Budget Food Hacks | Delhi City Guide</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .food-hero {
+            background: linear-gradient(135deg, #d4af37 0%, #c9a925 100%);
+            color: #2c3e50;
+            padding: 60px 40px;
+        }
+
+        .food-hero h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .food-hero .tagline {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .section-block {
+            background: white;
+            border-radius: 12px;
+            padding: 35px;
+            margin: 40px 0;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #d4af37;
+        }
+
+        .section-title {
+            font-size: 1.6em;
+            color: #2c3e50;
+            margin: 0 0 20px 0;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 12px;
+        }
+
+        .buddy-tip {
+            background: #fef9e7;
+            border-left: 4px solid #d4af37;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            color: #2c3e50;
+            line-height: 1.7;
+        }
+
+        .buddy-tip strong {
+            color: #d4af37;
+        }
+
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .food-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-top: 3px solid #d4af37;
+        }
+
+        .food-card h4 {
+            color: #2c3e50;
+            margin: 0 0 12px 0;
+        }
+
+        .food-price {
+            font-weight: 700;
+            color: #27ae60;
+            font-size: 1.1em;
+            margin: 8px 0;
+        }
+
+        .food-card p {
+            color: #666;
+            margin: 8px 0;
+            font-size: 0.95em;
+        }
+
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        .step-list li {
+            padding: 15px 20px;
+            background: #f8f9fa;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #d4af37;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .step-list li strong {
+            color: #2c3e50;
+        }
+
+        .hacks-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .hack-item {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #fef9e7;
+        }
+
+        .hack-item h4 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+
+        .hack-item p {
+            color: #666;
+            font-size: 0.95em;
+            margin: 10px 0;
+        }
+
+        .budget-tracker {
+            background: #f0f8f5;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 25px 0;
+            border-left: 4px solid #27ae60;
+        }
+
+        .budget-tracker h4 {
+            color: #27ae60;
+            margin-top: 0;
+        }
+
+        .budget-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #d5f4e6;
+            color: #666;
+        }
+
+        .budget-item:last-child {
+            border-bottom: none;
+        }
+
+        .budget-item strong {
+            color: #2c3e50;
+        }
+
+        .budget-total {
+            padding-top: 15px;
+            border-top: 2px solid #27ae60;
+            margin-top: 15px;
+            font-weight: 700;
+            color: #27ae60;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .market-visit {
+            background: #fff3cd;
+            border-left: 4px solid #f39c12;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            color: #2c3e50;
+        }
+
+        .market-visit strong {
+            color: #f39c12;
+        }
+
+        @media (max-width: 768px) {
+            .hacks-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .food-hero {
+                padding: 40px 20px;
+            }
+
+            .food-hero h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<!-- HERO -->
+<div class="food-hero">
+    <h1>🍜 Eat Cheap in Delhi</h1>
+    <div class="tagline">Full belly on ₹250/day. Real talk from real budget travelers.</div>
+</div>
+
+<div class="container">
+
+    <!-- INTRO -->
+    <div class="buddy-tip">
+        <strong>🤝 City Buddy Moment:</strong> Food in Delhi is CHEAP compared to other cities. You can eat well for ₹200-300/day if you know where to go. This isn't "struggling student" food. It's actually delicious. Dhabas, markets, local restaurants—we'll show you all of it. Your salary or stipend will last way longer than you think.
+    </div>
+
+    <!-- SECTION 1: YOUR DAILY MEALS -->
+    <div class="section-block">
+        <h2 class="section-title">🍽️ Breakfast, Lunch, Dinner: Budget Breakdown</h2>
+
+        <div class="food-grid">
+            <div class="food-card">
+                <h4>🥞 Breakfast Options</h4>
+                <div class="food-price">₹25-60</div>
+                <p><strong>Samosa + Chai:</strong> ₹25 (local dhaba)</p>
+                <p><strong>Pav Bhaji:</strong> ₹40 (street vendor)</p>
+                <p><strong>Paratha:</strong> ₹30 (local eatery)</p>
+                <p><strong>Idli + Sambar:</strong> ₹35 (south Indian hotel)</p>
+                <p style="color: #999; font-size: 0.85em; margin-top: 10px;">Pro: Eat at market vendor → cheaper than restaurants</p>
+            </div>
+
+            <div class="food-card">
+                <h4>🍛 Lunch Options</h4>
+                <div class="food-price">₹80-150</div>
+                <p><strong>Thali (desi):</strong> ₹100 (local dhaba)</p>
+                <p><strong>Dal + Rice + Roti:</strong> ₹80 (budget restaurant)</p>
+                <p><strong>Biryani:</strong> ₹120 (modest place)</p>
+                <p><strong>Chole Bhature:</strong> ₹100 (specialized eatery)</p>
+                <p style="color: #999; font-size: 0.85em; margin-top: 10px;">Pro: Lunch buffets are cheaper (₹120-150)</p>
+            </div>
+
+            <div class="food-card">
+                <h4>🍲 Dinner Options</h4>
+                <div class="food-price">₹60-120</div>
+                <p><strong>Dal + Roti:</strong> ₹60 (budget place)</p>
+                <p><strong>Noodles + Egg:</strong> ₹80 (food stall)</p>
+                <p><strong>Tandoori Chicken + Roti:</strong> ₹120 (decent place)</p>
+                <p><strong>Rajma Rice:</strong> ₹75 (local place)</p>
+                <p style="color: #999; font-size: 0.85em; margin-top: 10px;">Pro: Dinner after 10pm = 20% cheaper (slow hours)</p>
+            </div>
+
+            <div class="food-card">
+                <h4>☕ Snacks & Beverages</h4>
+                <div class="food-price">₹10-40</div>
+                <p><strong>Chai + Biscuit:</strong> ₹15</p>
+                <p><strong>Samosa:</strong> ₹10-15</p>
+                <p><strong>Maggi:</strong> ₹25</p>
+                <p><strong>Juice (fresh):</strong> ₹20-40</p>
+                <p style="color: #999; font-size: 0.85em; margin-top: 10px;">Pro: Juice from fruit seller = cheapest, healthiest</p>
+            </div>
+        </div>
+
+        <div class="buddy-tip" style="margin-top: 25px;">
+            <strong>💰 Math:</strong> Breakfast ₹50 + Lunch ₹120 + Dinner ₹90 + Snacks ₹20 = <strong>₹280/day</strong>. That's your budget. Achievable? Absolutely.
+        </div>
+    </div>
+
+    <!-- SECTION 2: WHERE TO EAT -->
+    <div class="section-block">
+        <h2 class="section-title">🏪 Food Spots Ranked (By Budget)</h2>
+
+        <ul class="step-list">
+            <li><strong>Street Food Vendors:</strong> ₹15-50/item. Best value. Local, authentic, cheap. Hygiene varies—choose busy vendors (high turnover = fresh food).</li>
+            <li><strong>Dhabas (Traditional Indian Restaurants):</strong> ₹80-150/meal. Big portions. Amazing food. Family-run. This is where LOCALS eat.</li>
+            <li><strong>Budget Restaurants:</strong> ₹100-200/meal. Sit-down, no frills. Typically just dal, rice, roti options. But filling & decent.</li>
+            <li><strong>Lunch Buffets:</strong> ₹120-150/person. All-you-can-eat. Usually 11am-2pm. Best for lunch. Unlimited rice, dal, curries.</li>
+            <li><strong>Cafes & Chains:</strong> ₹150-400/meal. Pizza Hut, Domino's, etc. Skip for budget. Eat here only for special occasions.</li>
+            <li><strong>Cooking at Home:</strong> ₹50-80/meal (if you have kitchen). Best budget option. Takes time but saves ₹$$.</li>
+        </ul>
+
+        <div class="market-visit">
+            <strong>🛒 Weekly Market Shopping Hack:</strong> Buy rice (₹50/kg), dal (₹80/kg), oil, salt, onions, tomatoes, ginger-garlic in bulk. Cook 2-3 meals at home. Eat 1 meal out. Save 40%. Plus, you'll learn to cook!
+        </div>
+    </div>
+
+    <!-- SECTION 3: MONEY HACKS -->
+    <div class="section-block">
+        <h2 class="section-title">💰 Secret Money-Saving Hacks</h2>
+
+        <div class="hacks-grid">
+            <div class="hack-item">
+                <h4>🔄 Buffet Strategy</h4>
+                <p>Lunch buffets at hotel restaurants are goldmines. ₹120-150 gets you unlimited food. Load your plate with heavy stuff (rice, dal). Fill up completely. One meal = two in your stomach.</p>
+            </div>
+
+            <div class="hack-item">
+                <h4>⏰ Timing Matters</h4>
+                <p>Eat before peak hours (1pm or 2:30pm for lunch). Same food, better quality, sometimes cheaper. After 10pm, vendors reduce prices before closing. Timing = savings.</p>
+            </div>
+
+            <div class="hack-item">
+                <h4>👥 Bulk Ordering</h4>
+                <p>Order with friends. Many restaurants give bulk discounts. 4 people ordering = get 5th person free sometimes. Ask directly. Most places negotiate.</p>
+            </div>
+
+            <div class="hack-item">
+                <h4>📱 Apps & Coupons</h4>
+                <p>Zomato, Swiggy have 50% off vouchers regularly. Download their apps. Look for first-order discounts. Use sparingly to save on days when lazy to cook.</p>
+            </div>
+
+            <div class="hack-item">
+                <h4>🥘 Cook & Store</h4>
+                <p>Cook on weekends. Make 6-8 servings of curry. Refrigerate. Eat for 2-3 days. Sunday cooking = whole week food at ₹3 per meal.</p>
+            </div>
+
+            <div class="hack-item">
+                <h4>🥗 Mix Starters</h4>
+                <p>Instead of ordering full meal, order bread basket + 2-3 cheap starters. Costs ₹100-150 but feels like a whole meal. Psychological trick that works!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 4: MONTHLY BUDGET -->
+    <div class="section-block">
+        <h2 class="section-title">📊 Your Monthly Budget</h2>
+
+        <div class="budget-tracker">
+            <h4>Eating Out Regularly (30 days)</h4>
+            <div class="budget-item">
+                <span><strong>Breakfast (₹50/day)</strong></span>
+                <span>₹1,500</span>
+            </div>
+            <div class="budget-item">
+                <span><strong>Lunch (₹120/day)</strong></span>
+                <span>₹3,600</span>
+            </div>
+            <div class="budget-item">
+                <span><strong>Dinner (₹90/day)</strong></span>
+                <span>₹2,700</span>
+            </div>
+            <div class="budget-item">
+                <span><strong>Snacks (₹20/day)</strong></span>
+                <span>₹600</span>
+            </div>
+            <div class="budget-total">
+                <span>Total Monthly Food Cost</span>
+                <span>₹8,400</span>
+            </div>
+        </div>
+
+        <div style="background: #f0f8f5; padding: 20px; border-radius: 8px; margin-top: 20px;">
+            <h4 style="color: #27ae60; margin-top: 0;">Budget Alternative (Cook Twice/Week)</h4>
+            <div class="budget-item" style="border: none;">
+                <span><strong>Eating out (15 days)</strong></span>
+                <span>₹4,200</span>
+            </div>
+            <div class="budget-item" style="border: none;">
+                <span><strong>Groceries (15 days cooking)</strong></span>
+                <span>₹2,500</span>
+            </div>
+            <div style="padding-top: 15px; border-top: 2px solid #27ae60; margin-top: 15px; font-weight: 700; color: #27ae60; display: flex; justify-content: space-between;">
+                <span>Total (You Save)</span>
+                <span>₹6,700 (Save ₹1,700/month!)</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 5: LOCATION SPECIFIC -->
+    <div class="section-block">
+        <h2 class="section-title">📍 Best Food Zones (By Location)</h2>
+
+        <div class="hacks-grid">
+            <div class="hack-item">
+                <h4>Chandni Chowk (West Delhi)</h4>
+                <p>Best for: Traditional Indian, street food, chaos. Food is super cheap (₹15-40 per item). Famous for: Jalebi, samosa, chole bhature. Go during daytime (less crowded).</p>
+            </div>
+
+            <div class="hack-item">
+                <h4>Karol Bagh (Central Delhi)</h4>
+                <p>Best for: Mix of everything. Street food + restaurants. Buffets available. Budget-friendly. Great for weekend food adventures. Lots of dhabas.</p>
+            </div>
+
+            <div class="hack-item">
+                <h4>Lajpat Nagar (South Delhi)</h4>
+                <p>Best for: South Indian, street food. Market vibe. Cheap & tasty. Good for budget breakfast (₹30-40). Perfect for experiments.</p>
+            </div>
+
+            <div class="hack-item">
+                <h4>East Delhi Markets</h4>
+                <p>Best for: Local food, very cheap. Less crowded, peaceful. Best for breakfast (samosa + chai = ₹20). Hidden gems everywhere. Explore!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 6: PRO TIPS -->
+    <div class="section-block">
+        <h2 class="section-title">✨ Food Pro Tips</h2>
+
+        <ul class="step-list">
+            <li><strong>Try random places:</strong> Best food often hidden in narrow lanes. Ask locals "Sab log kahan jaate hain?" (Where does everyone eat?). They'll point you to gems.</li>
+            <li><strong>Hygiene check:</strong> Busy place = high turnover = fresh food. Empty restaurant = food sitting around. Choose busy.</li>
+            <li><strong>Eat with locals:</strong> New friends + new food = best combination. "Yaar, mujhe achcha khana khilao" (Show me good food, buddy). Locals love introducing food!</li>
+            <li><strong>Breakfast early:</strong> Street food vendors = best 6-8am. Fresh stuff. Less crowded. Perfect start.</li>
+            <li><strong>Download Google Maps:</strong> Save favorite restaurants. Rate them. Build your personal food map. By month 2, you'll have 10+ favorites.</li>
+            <li><strong>Don't fear street food:</strong> Millions eat it daily. If it looks busy, it's clean. If packed with locals, definitely go.</li>
+        </ul>
+    </div>
+
+    <!-- NEXT STEPS -->
+    <div style="background: #fef9e7; padding: 40px; border-radius: 12px; text-align: center; margin: 60px 0;">
+        <h3 style="color: #2c3e50;">Next: Explore & Have Fun!</h3>
+        <p style="color: #666; margin-bottom: 25px;">Now you know where to eat. Next? Learn about weekend activities. Delhi has amazing free & paid spots. Let's explore!</p>
+        <a href="/new-to-city/explore-weekends" style="display: inline-block; background: linear-gradient(135deg, #2980b9 0%, #1a5276 100%); color: white; padding: 15px 35px; border-radius: 8px; text-decoration: none; font-weight: 600;">Step 4: Weekend Ideas →</a>
+    </div>
+
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>
+
+

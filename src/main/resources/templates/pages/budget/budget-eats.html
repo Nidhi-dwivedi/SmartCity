@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Eats Under ₹200 | SmartCity Delhi</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<div class="container">
+    <h1>Eat Under ₹200</h1>
+    <p class="subtitle">Budget meals that fill you up without draining your stipend.</p>
+
+    <div class="card-grid" th:if="${cafes != null && cafes.size() > 0}">
+        <div class="card" th:each="cafe : ${cafes}">
+            <div class="card-body">
+                <h4 th:text="${cafe.name}"></h4>
+                <p th:text="${#strings.abbreviate(cafe.description, 110)}"></p>
+                <div class="card-region" th:text="${cafe.zone.name}"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="empty-state" th:if="${cafes == null || cafes.isEmpty()}">
+        <h3>No budget eats listed yet</h3>
+        <p>We are adding more local spots soon.</p>
+    </div>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>
+

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Search | SmartCity Delhi</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<div class="container">
+    <h1>Search Delhi-NCR</h1>
+    <p class="subtitle">Search across zones, places, and local tips.</p>
+
+    <form method="get" action="/search">
+        <label for="q">Search</label>
+        <input id="q" name="q" type="text" th:value="${query}" placeholder="Try: Noida cafes, cheap eats, metro tips">
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; margin: 10px 0 18px 0;">
+            <div style="min-width: 180px;">
+                <label for="type">Type</label>
+                <select id="type" name="type">
+                    <option value="all" th:selected="${type == 'all'}">All</option>
+                    <option value="zones" th:selected="${type == 'zones'}">Zones</option>
+                    <option value="hotels" th:selected="${type == 'hotels'}">Hotels</option>
+                    <option value="cafes" th:selected="${type == 'cafes'}">Cafes</option>
+                    <option value="attractions" th:selected="${type == 'attractions'}">Attractions</option>
+                </select>
+            </div>
+            <div style="min-width: 180px;">
+                <label for="price">Budget</label>
+                <select id="price" name="price">
+                    <option value="all" th:selected="${price == 'all'}">All</option>
+                    <option value="Budget" th:selected="${price == 'Budget'}">Budget</option>
+                    <option value="Mid" th:selected="${price == 'Mid'}">Mid</option>
+                    <option value="Premium" th:selected="${price == 'Premium'}">Premium</option>
+                    <option value="Luxury" th:selected="${price == 'Luxury'}">Luxury</option>
+                    <option value="Free" th:selected="${price == 'Free'}">Free</option>
+                </select>
+            </div>
+            <label style="display: flex; align-items: center; gap: 8px; margin-top: 28px;">
+                <input type="checkbox" name="top" value="true" th:checked="${top}"> Top picks only
+            </label>
+        </div>
+        <button type="submit" class="btn">Search</button>
+    </form>
+
+    <div th:if="${query != null && !#strings.isEmpty(query)}">
+        <h2>Results for "<span th:text="${query}"></span>"</h2>
+
+            <div class="place-section" th:if="${type == 'all' || type == 'zones'}">
+                <h3>Zones</h3>
+            <div class="card-grid" th:if="${zones.size() > 0}">
+                <div class="card" th:each="zone : ${zones}">
+                    <div class="card-body">
+                        <h4 th:text="${zone.name}"></h4>
+                        <p th:text="${#strings.abbreviate(zone.description, 120)}"></p>
+                        <div class="card-region" th:text="${zone.zoneType}"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="empty-state" th:if="${zones.isEmpty()}">
+                <p>No zones found.</p>
+            </div>
+        </div>
+
+            <div class="place-section" th:if="${type == 'all' || type == 'hotels'}">
+                <h3>Hotels</h3>
+            <div class="card-grid" th:if="${hotels.size() > 0}">
+                <div class="card" th:each="hotel : ${hotels}">
+                    <div class="card-body">
+                        <h4 th:text="${hotel.name}"></h4>
+                        <p th:text="${#strings.abbreviate(hotel.description, 120)}"></p>
+                        <div class="card-region" th:text="${hotel.zone.name}"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="empty-state" th:if="${hotels.isEmpty()}">
+                <p>No hotels found.</p>
+            </div>
+        </div>
+
+            <div class="place-section" th:if="${type == 'all' || type == 'cafes'}">
+                <h3>Cafes</h3>
+            <div class="card-grid" th:if="${cafes.size() > 0}">
+                <div class="card" th:each="cafe : ${cafes}">
+                    <div class="card-body">
+                        <h4 th:text="${cafe.name}"></h4>
+                        <p th:text="${#strings.abbreviate(cafe.description, 120)}"></p>
+                        <div class="card-region" th:text="${cafe.zone.name}"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="empty-state" th:if="${cafes.isEmpty()}">
+                <p>No cafes found.</p>
+            </div>
+        </div>
+
+            <div class="place-section" th:if="${type == 'all' || type == 'attractions'}">
+                <h3>Attractions</h3>
+            <div class="card-grid" th:if="${attractions.size() > 0}">
+                <div class="card" th:each="attr : ${attractions}">
+                    <div class="card-body">
+                        <h4 th:text="${attr.name}"></h4>
+                        <p th:text="${#strings.abbreviate(attr.description, 120)}"></p>
+                        <div class="card-region" th:text="${attr.zone.name}"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="empty-state" th:if="${attractions.isEmpty()}">
+                <p>No attractions found.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>
+

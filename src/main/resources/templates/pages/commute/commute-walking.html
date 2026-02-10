@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Walking & Cycling in Delhi - Safe Routes & Tips | Delhi City Guide</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .walking-hero {
+            background: linear-gradient(135deg, #16a085 0%, #117a65 100%);
+            color: white;
+            padding: 60px 40px;
+        }
+
+        .walking-hero h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .walking-hero .tagline {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .section-block {
+            background: white;
+            border-radius: 12px;
+            padding: 35px;
+            margin: 40px 0;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #16a085;
+        }
+
+        .section-title {
+            font-size: 1.6em;
+            color: #2c3e50;
+            margin: 0 0 20px 0;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 12px;
+        }
+
+        .buddy-tip {
+            background: #d5f4e6;
+            border-left: 4px solid #16a085;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            color: #2c3e50;
+            line-height: 1.7;
+        }
+
+        .buddy-tip strong {
+            color: #16a085;
+        }
+
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        .step-list li {
+            padding: 15px 20px;
+            background: #f8f9fa;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #d4af37;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .step-list li strong {
+            color: #16a085;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .info-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-top: 3px solid #16a085;
+        }
+
+        .info-card h4 {
+            color: #16a085;
+            margin: 0 0 10px 0;
+        }
+
+        .info-card p {
+            color: #666;
+            margin: 0;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .safe-unsafe {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .safe-areas {
+            background: #d5f4e6;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #27ae60;
+        }
+
+        .unsafe-areas {
+            background: #fadbd8;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #e74c3c;
+        }
+
+        .safe-areas h4,
+        .unsafe-areas h4 {
+            margin-top: 0;
+        }
+
+        .safe-areas h4 {
+            color: #27ae60;
+        }
+
+        .unsafe-areas h4 {
+            color: #e74c3c;
+        }
+
+        .safe-areas ul,
+        .unsafe-areas ul {
+            margin: 10px 0;
+            padding-left: 25px;
+            color: #333;
+        }
+
+        .safe-areas li,
+        .unsafe-areas li {
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+
+        .warning-box {
+            background: #fdeaea;
+            border-left: 4px solid #c0392b;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            color: #2c3e50;
+        }
+
+        .warning-box strong {
+            color: #c0392b;
+        }
+
+        .route-section {
+            background: #ecf0f1;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #16a085;
+        }
+
+        .route-section h4 {
+            color: #16a085;
+            margin-top: 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .comparison-item {
+            padding: 20px;
+            border-radius: 8px;
+            background: #f8f9fa;
+        }
+
+        .comparison-item h4 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+
+        @media (max-width: 768px) {
+            .safe-unsafe,
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .walking-hero {
+                padding: 40px 20px;
+            }
+
+            .walking-hero h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<!-- HERO -->
+<div class="walking-hero">
+    <h1>🚴 Walking & Cycling: The Guerrilla Guide</h1>
+    <div class="tagline">Where it's actually safe to walk. Where to cycle. Real routes. Real talk.</div>
+</div>
+
+<div class="container">
+
+    <!-- INTRO -->
+    <div class="buddy-tip">
+        <strong>🤝 City Buddy Moment:</strong> Can you walk and cycle in Delhi? Yes. Are there safe areas? Absolutely. Are there sketchy areas? Also yes. This isn't about scaring you. It's about being smart. Delhi is walkable if you know which neighborhoods to stroll through. Cycling is fun, but traffic is no joke. This guide shows you the good spots, safety tips, and honest assessment of what works.
+    </div>
+
+    
+    <!-- WALKING BASICS (DATA-DRIVEN) -->
+    <div class="section-block" th:if="${walkingTips != null}">
+        <h2 class="section-title">Walking and Cycling Basics</h2>
+        <div class="info-grid">
+            <div class="info-card" th:each="section : ${walkingTips}">
+                <h4 th:text="${section.title}"></h4>
+                <ul>
+                    <li th:each="b : ${section.bullets}" th:text="${b}"></li>
+                </ul>
+                <p th:if="${section.note}" th:text="${section.note}"></p>
+            </div>
+        </div>
+    </div>
+    <!-- SECTION 1: WALKING BASICS -->
+    <div class="section-block">
+        <h2 class="section-title">👟 Walking in Delhi: The Real Situation</h2>
+
+        <p style="color: #666; margin-bottom: 20px; line-height: 1.8;">
+            <strong>Honest answer:</strong> Delhi is not like Western cities full of pedestrians. Sidewalks are broken. Traffic is aggressive. BUT—locals do walk everywhere. The key? Know which areas are pedestrian-friendly. Avoid others. Time your walks (daytime > night).
+        </p>
+
+        <h3 style="color: #16a085; margin: 20px 0;">Why Walking is Tricky in Delhi</h3>
+        <ul class="step-list">
+            <li><strong>Broken sidewalks:</strong> Many areas have zero sidewalks. Or sidewalks parked with cars/vendors.</li>
+            <li><strong>Aggressive traffic:</strong> Drivers don't respect pedestrian crossings. Cross at your own risk (literally).</li>
+            <li><strong>Pollution:</strong> Peak hours = heavy pollution. Mask up if you have respiratory issues.</li>
+            <li><strong>Safety at night:</strong> After 9pm, avoid walking alone, especially if you're a woman or unfamiliar with area.</li>
+        </ul>
+
+        <h3 style="color: #16a085; margin: 20px 0;">Why People Still Walk</h3>
+        <ul class="step-list">
+            <li><strong>Exploring:</strong> Short walks in nice areas = great way to discover. Cafes, markets, hidden spots.</li>
+            <li><strong>Exercise:</strong> Parks exist. Morning walks in parks = peaceful. No traffic madness.</li>
+            <li><strong>Vibe:</strong> Walking through markets = real Delhi. Living experience. Beats sitting in autos.</li>
+        </ul>
+    </div>
+
+    <!-- SECTION 2: SAFE WALKING AREAS -->
+    <div class="section-block">
+        <h2 class="section-title">🚶 Where's Safe to Walk? (Zone by Zone)</h2>
+
+        <div class="safe-unsafe">
+            <div class="safe-areas">
+                <h4>✅ SAFE & NICE (Walk Here!)</h4>
+                <ul>
+                    <li><strong>Connaught Place:</strong> Busy, crowded, safe. Shop/eat all day.</li>
+                    <li><strong>Lodhi Gardens area:</strong> Parks, monuments. Morning walks unbeatable.</li>
+                    <li><strong>Hauz Khas:</strong> Trendy, bars/cafes, safe crowd. Evening/night okay.</li>
+                    <li><strong>DLF Galleria area (Gurgaon):</strong> Malls, restaurants. Pedestrian-friendly.</li>
+                    <li><strong>Cyber City (Gurgaon):</strong> Corporate area. Clean. Safe. Well-lit.</li>
+                    <li><strong>Nehru Place:</strong> Shopping area. Crowded. Safe by day.</li>
+                    <li><strong>Kalkaji Markets:</strong> Local markets. Busy. Safe for exploring.</li>
+                    <li><strong>Karolbagh:</strong> Crowded market area. Walkable. Cheap food nearby.</li>
+                </ul>
+            </div>
+            <div class="unsafe-areas">
+                <h4>⚠️ AVOID WALKING (Use Transport!)</h4>
+                <ul>
+                    <li><strong>Isolated highways:</strong> No sidewalks. Aggressive traffic. Not 4 pedestrians.</li>
+                    <li><strong>Industrial areas:</strong> Empty. Sketchy. Not worth it.</li>
+                    <li><strong>Underpass areas:</strong> Poorly lit. No visibility. Avoid alone, esp. night.</li>
+                    <li><strong>Remote metro station exits:</strong> Some exits lead to empty areas. Not pedestrian-friendly.</li>
+                    <li><strong>Late night on empty roads:</strong> Even nice areas get sketchy after midnight when empty.</li>
+                    <li><strong>Behind parks after 8pm:</strong> Parks beautiful by day. Avoid isolated areas at night.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="buddy-tip">
+            <strong>📍 Rule of Thumb:</strong> If you see lots of people, it's usually safe to walk. If streets are empty & dark, don't walk. Transport yourself instead. Your safety > ₹20 saved on auto.
+        </div>
+    </div>
+
+    <!-- SECTION 3: WALKING SAFETY TIPS -->
+    <div class="section-block">
+        <h2 class="section-title">🛡️ Walking Safety: Practical Tips</h2>
+
+        <h3 style="color: #16a085; margin: 20px 0;">For Women</h3>
+        <ul class="step-list">
+            <li><strong>Daytime walks:</strong> Absolutely fine in busy areas. You'll see plenty of other women walking.</li>
+            <li><strong>Night walks:</strong> Avoid alone after 9pm. Walk with friend/family. Keep to main, lit roads.</li>
+            <li><strong>Earphones down:</strong> One ear free. Be aware of surroundings. Situational awareness > music.</li>
+            <li><strong>What to wear:</strong> Dress normally. No specific restriction, but use common sense. Avoid drawing unwanted attention.</li>
+            <li><strong>Groups are safer:</strong> Walking with 1-2 others compounds safety exponentially.</li>
+            <li><strong>Trust instinct:</strong> If someone's behavior seems off, move to crowded area or stop a passerby. Your gut rarely lies.</li>
+        </ul>
+
+        <h3 style="color: #16a085; margin: 20px 0;">For Everyone</h3>
+        <ul class="step-list">
+            <li><strong>Use footovers/underpasses wisely:</strong> Cross at marked crossings when possible. If using underpass, go during daytime or crowded time.</li>
+            <li><strong>Avoid flashing valuables:</strong> Expensive phone, watch, chains—keep them covered or in pockets.</li>
+            <li><strong>Stay on main roads:</strong> Galimaxi (small lanes) can be confusing & isolated. Stick to main routes.</li>
+            <li><strong>Walking timing:</strong> Early morning (5-7am) = peaceful & safe. Evening (4-7pm) = crowded. Night (8pm+) = risky if alone.</li>
+            <li><strong>Tell someone your route:</strong> If walking alone beyond your neighborhood, pin location to trusted person.</li>
+        </ul>
+    </div>
+
+    <!-- SECTION 4: BEST WALKING ROUTES -->
+    <div class="section-block">
+        <h2 class="section-title">🗺️ Classic Delhi Walking Routes (Worth Your Time)</h2>
+
+        <div class="route-section">
+            <h4>🎪 Lodhi Gardens Loop (South Delhi)</h4>
+            <p><strong>Distance:</strong> 3-4 km. <strong>Time:</strong> 1-1.5 hours. <strong>Vibe:</strong> Peaceful, historic, beautiful.</p>
+            <p>Morning walkers, joggers, monuments. Tombs of medieval rulers. Picnic-worthy. Pro tip: Go 6-7am for magical sunrise light & minimal crowd.</p>
+        </div>
+
+        <div class="route-section">
+            <h4>🏙️ Connaught Place to India Gate (Central Delhi)</h4>
+            <p><strong>Distance:</strong> 2 km. <strong>Time:</strong> 45 min. <strong>Vibe:</strong> Bustling, historic, shopping.</p>
+            <p>Walk through CP market, then to iconic India Gate. Crowded but safe. Good for photo ops. Evening (5-7pm) = pleasant weather + crowd.</p>
+        </div>
+
+        <div class="route-section">
+            <h4>💚 Yamuna Riverside Walk (East Delhi)</h4>
+            <p><strong>Distance:</strong> 2-5 km. <strong>Time:</strong> 1-2 hours. <strong>Vibe:</strong> Nature, peaceful, local.</p>
+            <p>Riverside paths being developed. Less crowded than main areas. Early morning best. Bring water.</p>
+        </div>
+
+        <div class="route-section">
+            <h4>🍴 Hauz Khas Village Walk (South Delhi)</h4>
+            <p><strong>Distance:</strong> 1-2 km. <strong>Time:</strong> 1 hour. <strong>Vibe:</strong> Trendy, artsy, evening hub.</p>
+            <p>Fort ruins + village shops + bars/cafes. Walk the narrow lanes. Snap photos. Get food. Evening = best energy (5pm+).</p>
+        </div>
+
+        <div class="route-section">
+            <h4>🌳 Delhi Ridge Forest Walk (Central)</h4>
+            <p><strong>Distance:</strong> 3-5 km. <strong>Time:</strong> 1.5-2 hours. <strong>Vibe:</strong> Green, peaceful, nature.</p>
+            <p>Actual forest trails in city center. Wildlife spotting possible. Go with friend. Daytime only.</p>
+        </div>
+
+        <div class="buddy-tip">
+            <strong>🎯 Pro Tip:</strong> Stick to these routes first. After 2 weeks, you'll explore random areas confidently. But these are your safe starting zones.
+        </div>
+    </div>
+
+    <!-- SECTION 5: CYCLING IN DELHI -->
+    <div class="section-block">
+        <h2 class="section-title">🚴 Cycling: Is It Worth the Risk?</h2>
+
+        <h3 style="color: #16a085; margin: 20px 0;">Honest Assessment</h3>
+        <p style="color: #666; line-height: 1.8; margin-bottom: 20px;">
+            <strong>Can you cycle in Delhi?</strong> Yes. <strong>Is it safe?</strong> In designated areas, yes. <strong>Is it chaotic?</strong> Absolutely. Traffic doesn't yield to cyclists. Roads are potholed. But locals do it daily. Tourists find it exhilarating (and terrifying). Decision is yours.
+        </p>
+
+        <div class="comparison-grid">
+            <div class="comparison-item">
+                <h4>✅ Cycling Pros</h4>
+                <ul style="list-style: none; padding: 0;">
+                    <li>✓ Super cheap (₹50-150/hr rental)</li>
+                    <li>✓ Exercise + exploration combo</li>
+                    <li>✓ Eco-friendly.</li>
+                    <li>✓ Faster than walking for 3-5km</li>
+                    <li>✓ Adrenaline rush! (Like it or not)</li>
+                    <li>✓ Parking is free</li>
+                </ul>
+            </div>
+            <div class="comparison-item">
+                <h4>❌ Cycling Cons</h4>
+                <ul style="list-style: none; padding: 0;">
+                    <li>✗ Traffic is brutal</li>
+                    <li>✗ Roads potholed & uneven</li>
+                    <li>✗ Pollution (you breathe directly)</li>
+                    <li>✗ Helmet use low (but you should wear it)</li>
+                    <li>✗ Accidents happen</li>
+                    <li>✗ Sweat + dust = messy</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="warning-box">
+            <strong>⚠️ Real Talk:</strong> If you're not used to Delhi traffic, cycling your first week is risky. Wait 2 weeks. Get comfortable with the chaos. THEN try cycling, but only in safe areas. Your life > Instagram post of cycling through Delhi.
+        </div>
+    </div>
+
+    <!-- SECTION 6: SAFE CYCLING ROUTES -->
+    <div class="section-block">
+        <h2 class="section-title">🚴 Safe Cycling Routes (Where to Actually Cycle)</h2>
+
+        <div class="route-section">
+            <h4>🎯 Lodhi Gardens & Central Delhi (BEST)</h4>
+            <p>Well-maintained paths. Light traffic. Morning (6-8am) = safest. Bike rental nearby.</p>
+        </div>
+
+        <div class="route-section">
+            <h4>🌳 India Gate to Rajpath (Good)</h4>
+            <p>Wide road. Less chaotic in morning. Scenic. Go early before office crowd.</p>
+        </div>
+
+        <div class="route-section">
+            <h4>💚 Yamuna Path (Flat & Scenic)</h4>
+            <p>Riverside cycling. Peaceful. East Delhi segment. Morning best.</p>
+        </div>
+
+        <div class="route-section">
+            <h4>🏙️ Gurgaon Cyber City (Very Safe)</h4>
+            <p>Planned roads. Modern. Separate cycling paths. Corporate area. Super safe but less fun.</p>
+        </div>
+
+        <div class="buddy-tip">
+            <strong>❌ Avoid Cycling:</strong> Rush hour traffic (7:30-9:30am & 5:30-8pm). Main highways. Night riding. Night + cycling = inviting trouble.
+        </div>
+    </div>
+
+    <!-- SECTION 7: BIKE RENTAL -->
+    <div class="section-block">
+        <h2 class="section-title">🚲 How to Rent a Bike</h2>
+
+        <h3 style="color: #16a085; margin: 20px 0;">Bike Rental Apps & Services</h3>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h4>🔴 Vahan</h4>
+                <p>App-based cycle & e-bike rentals. ₹25-50/30min. Deposit required (refunded). Available across Delhi. Most popular.</p>
+            </div>
+            <div class="info-card">
+                <h4>🟡 Bounce</h4>
+                <p>Electric bikes & scooters. ₹50-100/30min. GPS enabled. Unlock app-based. Better for longer trips.</p>
+            </div>
+            <div class="info-card">
+                <h4>🟢 Delhi Metro Bike+</h4>
+                <p>Official DTC cycle rentals. ₹50/day or ₹300/month. Stations near major metros. Budget-friendly.</p>
+            </div>
+            <div class="info-card">
+                <h4>🔵 Local Shops</h4>
+                <p>Neighborhood shops rent bikes for ₹100-200/day. No app needed. Deposit required. Local knowledge often helpful.</p>
+            </div>
+        </div>
+
+        <h3 style="color: #16a085; margin: 20px 0;">Renting Process (Apps like Vahan)</h3>
+        <ol style="color: #666; line-height: 1.8; padding-left: 25px; margin-bottom: 20px;">
+            <li>Download app (Vahan, Bounce, etc.)</li>
+            <li>Register with phone & payment method</li>
+            <li>Find nearest bike station on map</li>
+            <li>Unlock bike via app</li>
+            <li>Ride</li>
+            <li>Lock at any station when done</li>
+            <li>Charged automatically per minute/hour</li>
+        </ol>
+    </div>
+
+    <!-- SECTION 8: CYCLING SAFETY -->
+    <div class="section-block">
+        <h2 class="section-title">🛡️ Cycling Safety Rules (Non-Negotiable)</h2>
+
+        <ul class="step-list">
+            <li><strong>Helmet always:</strong> Rental bikes come with helmets. Wear it. Looks weird, but your brain matters.</li>
+            <li><strong>Lights at night:</strong> If cycling evening/night, get bike with lights. Vehicles need to see you.</li>
+            <li><strong>Don't use phone while cycling:</strong> Hands on handlebars. Phone in backpack. Check route beforehand.</li>
+            <li><strong>Respect traffic signals:</strong> Act like car. Stop at red. Wait for green. Don't be that cyclist weaving through.</li>
+            <li><strong>Stick to cycling lanes:</strong> Delhi's new cycling tracks (some areas). Use them. Avoid main traffic lanes.</li>
+            <li><strong>Lock your bike:</strong> Rentals are locked auto-magically. If your own bike, use heavy lock. Bike theft is real.</li>
+            <li><strong>Ride during daytime:</strong> Recommend 6am-6pm only for newbies. Night riding = advanced skill.</li>
+        </ul>
+
+        <div class="buddy-tip">
+            <strong>💡 Advice:</strong> Start with e-bikes (motorized). They're easier to control in chaotic traffic. Practice, then switch to manual bikes if you want pure cycling.
+        </div>
+    </div>
+
+    <!-- SECTION 9: FINAL COMPARISONS -->
+    <div class="section-block">
+        <h2 class="section-title">🤔 Should You Walk or Cycle? (Decision Tree)</h2>
+
+        <table style="width: 100%; border-collapse: collapse; background: white; margin: 20px 0;">
+            <thead>
+                <tr style="background: #16a085; color: white;">
+                    <th style="padding: 12px; text-align: left; font-weight: 600;">Distance</th>
+                    <th style="padding: 12px; text-align: center; font-weight: 600;">Walk</th>
+                    <th style="padding: 12px; text-align: center; font-weight: 600;">Cycle</th>
+                    <th style="padding: 12px; text-align: center; font-weight: 600;">Take Transport</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 12px; color: #666;"><strong>&lt; 0.5 km</strong></td>
+                    <td style="padding: 12px; text-align: center; color: #666;">✅ Yes</td>
+                    <td style="padding: 12px; text-align: center; color: #666;">Overkill</td>
+                    <td style="padding: 12px; text-align: center; color: #666;">Expensive</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 12px; color: #666;"><strong>0.5-2 km</strong></td>
+                    <td style="padding: 12px; text-align: center; color: #666;">✅ Perfect</td>
+                    <td style="padding: 12px; text-align: center; color: #666;">✅ Good</td>
+                    <td style="padding: 12px; text-align: center; color: #666;">No need</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 12px; color: #666;"><strong>2-5 km</strong></td>
+                    <td style="padding: 12px; text-align: center; color: #666;">⚠️ Doable</td>
+                    <td style="padding: 12px; text-align: center; color: #666;">✅ Best</td>
+                    <td style="padding: 12px; text-align: center; color: #666;">Consider</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 12px; color: #666;"><strong>5-10 km</strong></td>
+                    <td style="padding: 12px; text-align: center; color: #666;">Exhausting</td>
+                    <td style="padding: 12px; text-align: center; color: #666;">⚠️ Possible</td>
+                    <td style="padding: 12px; text-align: center; color: #666;">✅ Better</td>
+                </tr>
+                <tr>
+                    <td style="padding: 12px; color: #666;"><strong>10+ km</strong></td>
+                    <td style="padding: 12px; text-align: center; color: #666;">No way</td>
+                    <td style="padding: 12px; text-align: center; color: #666;">No way</td>
+                    <td style="padding: 12px; text-align: center; color: #666;">✅ Always</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- FINAL CTA -->
+    <div style="background: linear-gradient(135deg, #16a085 0%, #117a65 100%); color: white; padding: 50px 40px; border-radius: 12px; text-align: center; margin-top: 60px; margin-bottom: 40px;">
+        <h2 style="color: white; margin-bottom: 15px;">Ready to Explore on Foot or Wheels?</h2>
+        <p>Start with walking in Lodhi Gardens. Feels safe. Feels beautiful. Then graduate to cycling if you're brave. Both are legit ways to experience real Delhi.</p>
+        <a href="/commute" style="display: inline-block; background: white; color: #16a085; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; margin-top: 15px;">← Back to Commute Hub</a>
+    </div>
+
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>
+
+
+
+
+

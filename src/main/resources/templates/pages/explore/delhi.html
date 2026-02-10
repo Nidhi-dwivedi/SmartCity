@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Delhi City Guide - Explore the Capital</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<!-- HERO SECTION -->
+<div class="hero-section">
+    <h1>Delhi City Guide</h1>
+    <p>Explore Delhi and the NCR commuter belt. Discover lifestyle zones, commute realities, and local favorites across 11 zones.</p>
+</div>
+
+<div class="container">
+
+    <!-- INTERACTIVE MAP -->
+    <div class="place-section">
+        <h3 style="border: none; padding: 0; margin-bottom: 20px;">📍 Explore on Map</h3>
+        <div class="map-container">
+            <iframe
+                src="https://www.google.com/maps?q=Delhi&z=11&output=embed"
+                allowfullscreen=""
+                loading="lazy">
+            </iframe>
+        </div>
+    </div>
+
+    <!-- ZONES SECTION -->
+    <h2 style="text-align: center; margin-top: 60px; margin-bottom: 12px;">Discover Delhi by Zone</h2>
+    <p style="text-align: center; color: #666; margin-bottom: 40px; font-size: 15px;">
+        Each zone has its own character, vibe, and collection of experiences. Click to explore in detail.
+    </p>
+
+    <div class="card-grid">
+        <div class="card" th:each="zone : ${zones}">
+            <!-- ZONE IMAGE -->
+            <div class="card-image">
+                <img th:src="@{'/images/zones/' + ${#strings.toLowerCase(zone.name).replace(' ', '-')} + '.jpeg'}" th:alt="${zone.name}">
+                <div class="card-badge" th:text="${zone.vibe}"></div>
+            </div>
+
+            <!-- ZONE CONTENT -->
+            <div class="card-body">
+                <h4 th:text="${zone.name}" style="color: #1a3a52;"></h4>
+                
+                <!-- HIGHLIGHTS -->
+                <div class="zone-highlights" style="margin: 12px 0;">
+                    <span class="highlight-badge" th:each="highlight : ${zone.getHighlightsArray()}" th:text="${highlight}" style="font-size: 12px;"></span>
+                </div>
+
+                <!-- DESCRIPTION -->
+                <p th:text="${zone.description}" style="font-size: 14px; line-height: 1.6;"></p>
+
+                <!-- EXPLORE BUTTON -->
+                <a th:href="@{'/delhi/' + ${#strings.toLowerCase(zone.name).replace(' ', '-')}}" class="btn" style="margin-top: 15px;">
+                    Explore Zone →
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA SECTION -->
+    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 60px 45px; border-radius: 18px; margin-top: 70px; text-align: center; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);">
+        <h2 style="color: white; margin-bottom: 18px;">Start Your Delhi Adventure</h2>
+        <p style="color: rgba(255, 255, 255, 0.9); max-width: 600px; margin: 0 auto; font-size: 15px; line-height: 1.8;">
+            Whether you're searching for a luxurious stay, authentic street food, or iconic monuments, 
+            our comprehensive city guide helps you experience Delhi like a true insider. 
+            Pick a zone above to get started!
+        </p>
+    </div>
+
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>
+
+

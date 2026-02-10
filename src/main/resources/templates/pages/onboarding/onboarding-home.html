@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Welcome to Delhi! Your Step-by-Step Onboarding | Delhi City Guide</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .onboard-hero {
+            background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+            color: white;
+            padding: 70px 40px;
+            text-align: center;
+        }
+
+        .onboard-hero h1 {
+            font-size: 2.8em;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .onboard-hero .tagline {
+            font-size: 1.2em;
+            opacity: 0.95;
+            margin-bottom: 25px;
+        }
+
+        .onboard-hero .subtitle {
+            font-size: 1em;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .welcome-box {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .welcome-box h2 {
+            color: #9b59b6;
+            font-size: 2em;
+            margin-top: 0;
+        }
+
+        .welcome-box p {
+            color: #666;
+            font-size: 1.1em;
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 0 auto 20px;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 60px 0;
+        }
+
+        .step-card {
+            background: white;
+            border-radius: 12px;
+            padding: 35px 25px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            border-top: 5px solid #9b59b6;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .step-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 28px rgba(155, 89, 182, 0.15);
+        }
+
+        .step-number {
+            font-size: 3em;
+            font-weight: 700;
+            color: #9b59b6;
+            margin-bottom: 10px;
+        }
+
+        .step-card h3 {
+            font-size: 1.5em;
+            color: #2c3e50;
+            margin: 15px 0;
+        }
+
+        .step-card p {
+            color: #666;
+            margin: 15px 0 20px 0;
+            line-height: 1.6;
+        }
+
+        .step-card a {
+            display: inline-block;
+            background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .step-card a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(155, 89, 182, 0.3);
+        }
+
+        .buddy-message {
+            background: #f4ecf7;
+            border-left: 4px solid #9b59b6;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 40px 0;
+            color: #2c3e50;
+            font-size: 1.05em;
+            line-height: 1.8;
+        }
+
+        .buddy-message strong {
+            color: #9b59b6;
+        }
+
+        .timeline {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 12px;
+            margin: 60px 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .timeline-dot {
+            background: #9b59b6;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .timeline-content h4 {
+            color: #2c3e50;
+            margin: 0 0 8px 0;
+            font-size: 1.1em;
+        }
+
+        .timeline-content p {
+            color: #666;
+            margin: 0;
+            font-size: 0.95em;
+        }
+
+        .final-cta {
+            background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+            color: white;
+            padding: 60px 40px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 80px 0 40px 0;
+        }
+
+        .final-cta h2 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .final-cta p {
+            font-size: 1.05em;
+            margin-bottom: 30px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            padding: 14px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .cta-primary {
+            background: #d4af37;
+            color: #2c3e50;
+            border: none;
+        }
+
+        .cta-primary:hover {
+            background: #d9ba49;
+            transform: translateY(-2px);
+        }
+
+        .cta-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+        }
+
+        .cta-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .onboard-hero {
+                padding: 50px 20px;
+            }
+
+            .onboard-hero h1 {
+                font-size: 2em;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline-item {
+                gap: 15px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<!-- HERO SECTION -->
+<div class="onboard-hero">
+    <h1>🧭 Welcome to Your New Home!</h1>
+    <div class="tagline">New to Delhi-NCR? Let's Make This Smooth.</div>
+    <div class="subtitle">
+        Moving for a job? Starting college? First time in a big city? We've got your back. This step-by-step guide will help you settle in like a local—not a lost tourist. Let's go!
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- WELCOME MESSAGE -->
+    <div class="welcome-box">
+        <h2>Hey, Welcome! 🎉</h2>
+        <p>
+            We know moving to a new city is both exciting and overwhelming. There's so much to figure out: Where to live? How to get around? Where to eat on a budget? This guide walks you through it step by step.
+        </p>
+        <p style="font-size: 0.95em; color: #999;">
+            <strong>Pro tip:</strong> You don't have to finish all steps today. Come back anytime. This guide will always be here for you.
+        </p>
+    </div>
+
+    <!-- BUDDY MESSAGE -->
+    <div class="buddy-message">
+        <strong>🤝 City Buddy Says:</strong> Being new to a city can feel lonely. But here's the secret: millions of people have done this path before you. They figured it out. So will you. And we're here to make it way easier. Let's transform Delhi from "that chaotic big city" into "my new home." Ready?
+    </div>
+
+    <!-- 4 MAIN STEPS -->
+    <div class="steps-grid">
+    <div class="step-card" th:each="step : ${onboardingSteps}">
+        <div class="step-number" th:text="${step.stepLabel}"></div>
+        <h3 th:text="${step.title}"></h3>
+        <p th:text="${step.description}"></p>
+        <a th:href="${step.ctaLink}" th:text="${step.ctaLabel}"></a>
+    </div>
+</div>
+<!-- YOUR JOURNEY TIMELINE -->
+    <div class="timeline">
+        <h2 style="color: #2c3e50; margin-top: 0;">📅 Your First Week Timeline (What Happens When)</h2>
+
+        <div class="timeline-item">
+            <div class="timeline-dot">Day 1</div>
+            <div class="timeline-content">
+                <h4>Arrival Day</h4>
+                <p>Take auto/Uber from airport to your accommodation. Explore your immediate neighborhood. Buy essentials (toiletries, phone charger). Feel overwhelmed (totally normal).</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot">Day 2</div>
+            <div class="timeline-content">
+                <h4>Get a SIM Card & Smart Card</h4>
+                <p>Visit nearby mobile store (Airtel, Jio, Vodafone). Get a local SIM (costs ₹300-500, instant). Then go to nearest metro station. Get a Delhi Metro Smart Card (₹200, takes 5 min). These are essential.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot">Day 3</div>
+            <div class="timeline-content">
+                <h4>First Metro Ride</h4>
+                <p>Load ₹500 on your smart card. Find your destination on Google Maps. Take your first metro ride. Yes, it's crowded during peak hours. Come back 10am-1pm. Much better vibe.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot">Day 4</div>
+            <div class="timeline-content">
+                <h4>Find a Market Near You</h4>
+                <p>Local market = your new best friend. Food is cheap. Vendors are helpful. Explore. Try random food. Budget: ₹200-300 for lunch.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot">Day 5</div>
+            <div class="timeline-content">
+                <h4>Register at Your Workplace/College</h4>
+                <p>Get your ID. Meet people. Join their group chats. These are your first friends in the city.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot">Day 6</div>
+            <div class="timeline-content">
+                <h4>Walk Around Your Zone</h4>
+                <p>Explore 5-6 blocks around your home. Find ATMs, grocery stores, cafes, parks. Build mental map. You're starting to feel at home.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot">Day 7</div>
+            <div class="timeline-content">
+                <h4>Weekend Exploration</h4>
+                <p>Use metro/auto to explore a famous area (CP, Hauz Khas, Lodhi Gardens). Take photos. Tell family back home you're settling in. You ARE.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- HONEST REALITY CHECK -->
+    <div style="background: #fef5e7; border-left: 4px solid #f39c12; padding: 25px; border-radius: 8px; margin: 60px 0; color: #2c3e50;">
+        <h3 style="color: #f39c12; margin-top: 0;">⚠️ Real Talk: The First Week Will Be Hard</h3>
+        <p>
+            <strong>You will:</strong> Get lost at least once. Feel lonely. Miss home. Wonder "Why did I move here?" Get incredibly confused by traffic. Spend money on things you didn't plan for.
+        </p>
+        <p>
+            <strong>But here's the thing:</strong> By Day 10, you'll know your route to work/college like a robot. By Week 2, you'll find your favorite coffee place. By Week 3, you'll eat with someone you met. By Week 4, you'll KNOW this city. And you'll realize it's not that bad. It's actually pretty awesome.
+        </p>
+        <p style="margin-bottom: 0;">
+            <strong>Our job:</strong> Make the first week way less confusing. So let's make it happen. One step at a time. You've got this. 💪
+        </p>
+    </div>
+
+    <!-- FINAL CTA -->
+    <div class="final-cta">
+        <h2>Ready to Start Your Journey?</h2>
+        <p>Pick a step above and let's go. Or explore everything at your own pace.</p>
+        <div class="cta-buttons">
+            <a href="/new-to-city/where-to-live" class="cta-btn cta-primary">Step 1: Where to Live</a>
+            <a href="/delhi" class="cta-btn cta-secondary">Explore All Zones</a>
+        </div>
+    </div>
+
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>
+
+
+

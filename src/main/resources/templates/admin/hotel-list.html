@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin - Hotels</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        table th, table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        table th {
+            background-color: #2c3e50;
+            color: white;
+        }
+        table tr:hover {
+            background-color: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="nav">
+        <a href="/hotels">User View</a>
+        <a href="/delhi">City Guide</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+    <h2>Hotels (Admin)</h2>
+
+    <a href="/admin/hotels/add" class="button">+ Add Hotel</a>
+    <br><br>
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Zone</th>
+            <th>Address</th>
+            <th>Rating</th>
+            <th>Price Range</th>
+            <th>Top Pick</th>
+            <th>Actions</th>
+        </tr>
+
+        <tr th:each="hotel : ${hotels}">
+            <td th:text="${hotel.name}"></td>
+            <td th:text="${hotel.zone != null ? hotel.zone.name : 'N/A'}"></td>
+            <td th:text="${hotel.address}"></td>
+            <td th:text="${hotel.rating}"></td>
+            <td>
+                <span th:classappend="'price-' + ${hotel.priceRange.toLowerCase()}"
+                      style="padding: 6px 12px; border-radius: 12px; color: white; font-size: 12px; font-weight: 600; display: inline-block;"
+                      th:text="${hotel.priceRange}"></span>
+            </td>
+            <td>
+                <span th:if="${hotel.topPick}" style="color: #f39c12; font-weight: 600;">⭐ Featured</span>
+                <span th:unless="${hotel.topPick}" style="color: #999;">—</span>
+            </td>
+            <td>
+                <a th:href="@{/admin/hotels/edit/{id}(id=${hotel.id})}" class="button edit">Edit</a>
+                <a th:href="@{/admin/hotels/delete/{id}(id=${hotel.id})}"
+                   class="button delete"
+                   onclick="return confirm('Are you sure?')">Delete</a>
+            </td>
+        </tr>
+    </table>
+
+</div>
+
+</body>
+</html>

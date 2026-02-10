@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Weekend Exploration in Delhi - What to Do | Delhi City Guide</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .explore-hero {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            padding: 60px 40px;
+        }
+
+        .explore-hero h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .explore-hero .tagline {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .section-block {
+            background: white;
+            border-radius: 12px;
+            padding: 35px;
+            margin: 40px 0;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #3498db;
+        }
+
+        .section-title {
+            font-size: 1.6em;
+            color: #2c3e50;
+            margin: 0 0 20px 0;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 12px;
+        }
+
+        .buddy-tip {
+            background: #ebf5fb;
+            border-left: 4px solid #3498db;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            color: #2c3e50;
+            line-height: 1.7;
+        }
+
+        .buddy-tip strong {
+            color: #3498db;
+        }
+
+        .activity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 25px 0;
+        }
+
+        .activity-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            border-top: 5px solid #3498db;
+            transition: all 0.3s ease;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 28px rgba(52, 152, 219, 0.15);
+        }
+
+        .activity-emoji {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .activity-name {
+            font-size: 1.3em;
+            color: #2c3e50;
+            font-weight: 600;
+            margin: 10px 0;
+        }
+
+        .cost-badge {
+            display: inline-block;
+            background: #27ae60;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .cost-badge.paid {
+            background: #e74c3c;
+        }
+
+        .activity-description {
+            color: #666;
+            margin: 10px 0 15px 0;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .activity-details {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .activity-details p {
+            margin: 5px 0;
+        }
+
+        .activity-details strong {
+            color: #2c3e50;
+        }
+
+        .saturday-plan {
+            background: #fff9e6;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 25px 0;
+            border-left: 4px solid #f39c12;
+        }
+
+        .sunday-plan {
+            background: #ffe6e6;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 25px 0;
+            border-left: 4px solid #e74c3c;
+        }
+
+        .plan-header {
+            font-size: 1.2em;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .saturday-plan .plan-header {
+            color: #f39c12;
+        }
+
+        .sunday-plan .plan-header {
+            color: #e74c3c;
+        }
+
+        .timeline-schedule {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0;
+        }
+
+        .timeline-schedule li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            color: #333;
+            font-size: 0.95em;
+        }
+
+        .timeline-schedule li:last-child {
+            border-bottom: none;
+        }
+
+        .time-slot {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .tips-list {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        .tips-list li {
+            padding: 12px 20px;
+            background: #f8f9fa;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+            color: #333;
+        }
+
+        .tips-list li strong {
+            color: #3498db;
+        }
+
+        .neighborhood-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #ebf5fb;
+            margin-bottom: 15px;
+        }
+
+        .neighborhood-card h4 {
+            color: #2c3e50;
+            margin: 0 0 10px 0;
+        }
+
+        .neighborhood-card p {
+            color: #666;
+            margin: 5px 0;
+            font-size: 0.95em;
+        }
+
+        @media (max-width: 768px) {
+            .activity-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .explore-hero {
+                padding: 40px 20px;
+            }
+
+            .explore-hero h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<!-- HERO -->
+<div class="explore-hero">
+    <h1>🎉 What to Do on Weekends</h1>
+    <div class="tagline">Explore Delhi. Make memories. Build your favorite spots.</div>
+</div>
+
+<div class="container">
+
+    <!-- INTRO -->
+    <div class="buddy-tip">
+        <strong>🤝 City Buddy Moment:</strong> After a hard week, weekends are your escape. Delhi has SO many places. Free monuments, paid museums, cafes, night markets, nature. We'll show you what to do, where to go, and how much it costs. Your weekends = most social time. Use it to meet people, explore, and fall in love with Delhi.
+    </div>
+
+    <!-- SECTION 1: IDEAS BY BUDGET -->
+    <div class="section-block">
+        <h2 class="section-title">🎯 Weekend Ideas by Budget</h2>
+
+        <div class="activity-grid">
+            <!-- FREE ACTIVITIES -->
+            <div class="activity-card">
+                <div class="activity-emoji">🏛️</div>
+                <div class="activity-name">India Gate</div>
+                <div class="cost-badge">FREE</div>
+                <div class="activity-description">
+                    Delhi's most iconic landmark. Walk around, take photos, feel like a tourist (just for fun). Cafes nearby for chai/snacks.
+                </div>
+                <div class="activity-details">
+                    <p><strong>Best time:</strong> Evening (5-7pm)</p>
+                    <p><strong>Travel:</strong> Metro (Blue line) to Central Secretariat</p>
+                    <p><strong>Duration:</strong> 2-3 hours</p>
+                </div>
+            </div>
+
+            <div class="activity-card">
+                <div class="activity-emoji">🌳</div>
+                <div class="activity-name">Lodhi Gardens</div>
+                <div class="cost-badge">FREE</div>
+                <div class="activity-description">
+                    Beautiful park with old tombs. Walking trails. Peaceful. Best for morning (6-8am). You'll feel like you're in a different city.
+                </div>
+                <div class="activity-details">
+                    <p><strong>Best time:</strong> Early morning</p>
+                    <p><strong>Travel:</strong> Metro to Khan Market or auto</p>
+                    <p><strong>Duration:</strong> 1-2 hours walk</p>
+                </div>
+            </div>
+
+            <div class="activity-card">
+                <div class="activity-emoji">🕌</div>
+                <div class="activity-name">Jama Masjid</div>
+                <div class="cost-badge">FREE (₹50 for tower)</div>
+                <div class="activity-description">
+                    Historic mosque in Old Delhi. Stunning architecture. Climb the tower for city view. Authentic Old Delhi vibe nearby.
+                </div>
+                <div class="activity-details">
+                    <p><strong>Best time:</strong> After prayer hours (avoid prayer times)</p>
+                    <p><strong>Travel:</strong> Metro (Yellow line) to Jama Masjid</p>
+                    <p><strong>Duration:</strong> 1-2 hours</p>
+                </div>
+            </div>
+
+            <!-- BUDGET ACTIVITIES -->
+            <div class="activity-card">
+                <div class="activity-emoji">🎬</div>
+                <div class="activity-name">Movie Theater</div>
+                <div class="cost-badge">₹150-250</div>
+                <div class="activity-description">
+                    Catch a Hindi or English film. Popcorn + ticket = total weekend entertainment. PVR, Inox in major malls.
+                </div>
+                <div class="activity-details">
+                    <p><strong>Best time:</strong> Matinee (cheaper, less crowded)</p>
+                    <p><strong>Where:</strong> PVR in Connaught Place, South Delhi</p>
+                    <p><strong>Cost:</strong> Ticket ₹150 + popcorn ₹100</p>
+                </div>
+            </div>
+
+            <div class="activity-card">
+                <div class="activity-emoji">🍜</div>
+                <div class="activity-name">Street Food Tour</div>
+                <div class="cost-badge">₹100-200</div>
+                <div class="activity-description">
+                    Explore Chandni Chowk or Karol Bagh. Eat 5-6 items (samosa, chole bhature, jalebi, etc.). Most fun + delicious.
+                </div>
+                <div class="activity-details">
+                    <p><strong>Best time:</strong> Evening (5-8pm)</p>
+                    <p><strong>Where:</strong> Chandni Chowk (West Delhi)</p>
+                    <p><strong>Cost:</strong> ₹150 for full food tour</p>
+                </div>
+            </div>
+
+            <div class="activity-card">
+                <div class="activity-emoji">🎨</div>
+                <div class="activity-name">Street Market Browsing</div>
+                <div class="cost-badge">₹0-300 (spend what you want)</div>
+                <div class="activity-description">
+                    Lajpat Nagar, Nehruplac market. Browse, haggle, buy small items. Shopping without pressure. Social vibe.
+                </div>
+                <div class="activity-details">
+                    <p><strong>Best time:</strong> Saturday afternoon</p>
+                    <p><strong>Where:</strong> Any neighborhood market</p>
+                    <p><strong>What to buy:</strong> Clothes ₹300-500, accessories ₹100-200</p>
+                </div>
+            </div>
+
+            <!-- PAID ACTIVITIES -->
+            <div class="activity-card">
+                <div class="activity-emoji">🏺</div>
+                <div class="activity-name">National Museum</div>
+                <div class="cost-badge">₹20 (Indians)</div>
+                <div class="activity-description">
+                    Indian history artifacts. Well-curated. Good AC escape. Can spend 2-3 hours here easily.
+                </div>
+                <div class="activity-details">
+                    <p><strong>Best time:</strong> Afternoon (10am-5:30pm)</p>
+                    <p><strong>Where:</strong> Janpath, Central Delhi</p>
+                    <p><strong>Duration:</strong> 2-3 hours</p>
+                </div>
+            </div>
+
+            <div class="activity-card">
+                <div class="activity-emoji">🏞️</div>
+                <div class="activity-name">Delhi Zoo</div>
+                <div class="cost-badge">₹40 (Indians)</div>
+                <div class="activity-description">
+                    Animals, walking trails, gardens. Decent zoo experience. Good for exploring + exercise.
+                </div>
+                <div class="activity-details">
+                    <p><strong>Best time:</strong> Morning (9-11am)</p>
+                    <p><strong>Where:</strong> Old Delhi area</p>
+                    <p><strong>Duration:</strong> 3-4 hours</p>
+                </div>
+            </div>
+
+            <div class="activity-card">
+                <div class="activity-emoji">☕</div>
+                <div class="activity-name">Cafe Hopping</div>
+                <div class="cost-badge">₹200-500</div>
+                <div class="activity-description">
+                    Visit 2-3 trendy cafes. Coffee + pastry = chill vibe. Social spot to meet friends & new people.
+                </div>
+                <div class="activity-details">
+                    <p><strong>Best time:</strong> Saturday morning or afternoon</p>
+                    <p><strong>Where:</strong> Hauz Khas, Karol Bagh, South Delhi</p>
+                    <p><strong>Cost:</strong> ₹150-300 per cafe</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 2: SAMPLE WEEKEND PLANS -->
+    <div class="section-block">
+        <h2 class="section-title">📅 Sample Weekend Plans</h2>
+
+        <div class="saturday-plan">
+            <div class="plan-header">Saturday: Explore & Eat</div>
+            <ul class="timeline-schedule">
+                <li><span class="time-slot">9:00 AM:</span> Morning walk in Lodhi Gardens (peaceful)</li>
+                <li><span class="time-slot">11:00 AM:</span> Coffee at nearby cafe (₹100)</li>
+                <li><span class="time-slot">1:00 PM:</span> Lunch buffet at local restaurant (₹150)</li>
+                <li><span class="time-slot">3:00 PM:</span> Browse neighborhood market or mall</li>
+                <li><span class="time-slot">6:00 PM:</span> Auto to Hauz Khas Village</li>
+                <li><span class="time-slot">7:00 PM:</span> Street food + hang out (₹150)</li>
+                <li><span class="time-slot">9:00 PM:</span> Back home, total cost ≈ ₹500</li>
+            </ul>
+        </div>
+
+        <div class="sunday-plan">
+            <div class="plan-header">Sunday: Culture & Chill</div>
+            <ul class="timeline-schedule">
+                <li><span class="time-slot">10:00 AM:</span> Visit museum or historical site (₹20-50)</li>
+                <li><span class="time-slot">1:00 PM:</span> Lunch in Old Delhi market (₹100)</li>
+                <li><span class="time-slot">3:00 PM:</span> Return to home area. Movie screening or cafe</li>
+                <li><span class="time-slot">6:00 PM:</span> Meet friends for chai (₹30)</li>
+                <li><span class="time-slot">8:00 PM:</span> Light dinner (₹100)</li>
+                <li><span class="time-slot">10:00 PM:</span> Relax. Plan week ahead. Total ≈ ₹400</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- SECTION 3: NEIGHBORHOOD EXPLORATION -->
+    <div class="section-block">
+        <h2 class="section-title">🗺️ Explore Your Neighborhood</h2>
+
+        <p style="color: #666; margin-bottom: 20px; line-height: 1.8;">
+            <strong>Pro tip:</strong> The best weekend is exploring your own neighborhood. You'll find hidden gems: local chai shops, undiscovered cafes, parks, markets. Here's what to look for:
+        </p>
+
+        <div class="neighborhood-card">
+            <h4>🏪 Markets (Saptah Bazaar)</h4>
+            <p>Every area has a weekly market. Haggle for clothes, accessories, food. Great social spot. Meet locals. Best Saturday morning.</p>
+        </div>
+
+        <div class="neighborhood-card">
+            <h4>☕ Chai Shops (Chai Stall)</h4>
+            <p>Local chai shops are the real social hub. ₹10 chai. Sit, chat, read, watch life pass by. This is where LOCALS hang out.</p>
+        </div>
+
+        <div class="neighborhood-card">
+            <h4>🏞️ Parks (Mohalla Park)</h4>
+            <p>Every neighborhood has a small park. Morning jogging spot. Evening community hangout. Free. Find yours.</p>
+        </div>
+
+        <div class="neighborhood-card">
+            <h4>🍜 Local Eateries</h4>
+            <p>Walk 5-6 blocks around your home. You'll find 20+ food spots. Find your favorites. Eat where locals eat.</p>
+        </div>
+    </div>
+
+    <!-- SECTION 4: PRO WEEKEND TIPS -->
+    <div class="section-block">
+        <h2 class="section-title">✨ Weekend Pro Tips</h2>
+
+        <ul class="tips-list">
+            <li><strong>Make weekend friends:</strong> Weekends are social time. Join group tours, meet people at cafes, make friends. Best friend material everywhere!</li>
+            <li><strong>Photo everything:</strong> Take photos, post on social media, tell your friends back home. Future you will love these memories.</li>
+            <li><strong>Try something new weekly:</strong> One new place every weekend. By month 3, you'll know 12 new places. Total local by then.</li>
+            <li><strong>Timing is key:</strong> Avoid peak times (Saturday 3-6pm everywhere packed). Go early morning or evening instead.</li>
+            <li><strong>Budget but don't penny-pinch:</strong> Spend ₹500-800 on weekends. It's worth the mental health break. Just don't overspend.</li>
+            <li><strong>Mix activities:</strong> Don't just eat or shop. Explore + eat + socialize + walk. Full experience.</li>
+            <li><strong>Find your vibe:</strong> Some people love nightlife (bars), some love nature (parks), some love history. Find YOUR vibe. Own it.</li>
+        </ul>
+    </div>
+
+    <!-- FINAL MESSAGE -->
+    <div style="background: #ebf5fb; border-left: 4px solid #3498db; padding: 25px; border-radius: 8px; text-align: center; margin: 60px 0;">
+        <h3 style="color: #3498db; margin-top: 0;">🎊 You've Made It!</h3>
+        <p style="color: #2c3e50; font-size: 1.05em; line-height: 1.8;">
+            You now know where to live, how to get around, where to eat, and what to do. <strong>Congratulations!</strong> You have everything you need to thrive in Delhi. The first week will be hard. By week 2, you'll be confident. By month 2, you'll feel like a local. By month 6, you'll call it home.
+        </p>
+        <p style="color: #666; margin-bottom: 0;">
+            Welcome to Delhi. Let's make this an amazing journey. 🌆✨
+        </p>
+    </div>
+
+    <!-- BACK TO HUB -->
+    <div style="text-align: center; margin: 40px 0;">
+        <a href="/new-to-city" style="display: inline-block; background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%); color: white; padding: 15px 35px; border-radius: 8px; text-decoration: none; font-weight: 600;">← Back to Onboarding Hub</a>
+    </div>
+
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>
+
+

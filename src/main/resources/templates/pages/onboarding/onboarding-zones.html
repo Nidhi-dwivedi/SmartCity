@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Where to Live? Find Your Perfect Zone | Delhi City Guide</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .zones-hero {
+            background: linear-gradient(135deg, #16a085 0%, #117a65 100%);
+            color: white;
+            padding: 60px 40px;
+        }
+
+        .zones-hero h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .zones-hero .tagline {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .intro-text {
+            background: white;
+            border-radius: 12px;
+            padding: 35px;
+            margin: 40px 0;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            color: #666;
+            font-size: 1.05em;
+            line-height: 1.8;
+        }
+
+        .intro-text strong {
+            color: #16a085;
+        }
+
+        .zone-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin: 60px 0;
+        }
+
+        .zone-option {
+            background: white;
+            border-radius: 12px;
+            padding: 35px 25px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            border-top: 5px solid #16a085;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .zone-option:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 28px rgba(22, 160, 133, 0.15);
+        }
+
+        .zone-emoji {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .zone-name {
+            font-size: 1.5em;
+            color: #2c3e50;
+            font-weight: 600;
+            margin: 15px 0;
+        }
+
+        .zone-tagline {
+            color: #16a085;
+            font-weight: 600;
+            margin: 10px 0 15px 0;
+            font-size: 0.95em;
+        }
+
+        .zone-description {
+            color: #666;
+            margin: 15px 0 20px 0;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .zone-highlights {
+            background: #f0faf8;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-size: 0.9em;
+            color: #333;
+        }
+
+        .zone-highlights strong {
+            color: #16a085;
+        }
+
+        .zone-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #16a085 0%, #117a65 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .zone-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(22, 160, 133, 0.3);
+        }
+
+        .audience-badge {
+            display: inline-block;
+            background: #d5f4e6;
+            color: #16a085;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin: 5px 5px 5px 0;
+        }
+
+        .buddy-insight {
+            background: #d5f4e6;
+            border-left: 4px solid #16a085;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            color: #2c3e50;
+        }
+
+        .buddy-insight strong {
+            color: #16a085;
+        }
+
+        .compatibility-section {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 12px;
+            margin: 60px 0;
+        }
+
+        .compatibility-section h3 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+
+        .compatibility-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .compatibility-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #16a085;
+        }
+
+        .compatibility-item strong {
+            color: #16a085;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .compatibility-item span {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            .zone-selector {
+                grid-template-columns: 1fr;
+            }
+
+            .zones-hero {
+                padding: 40px 20px;
+            }
+
+            .zones-hero h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<!-- HERO -->
+<div class="zones-hero">
+    <h1>🏠 Where Should You Live?</h1>
+    <div class="tagline">Find the zone that matches YOUR lifestyle. Job seeker? Student? Budget-conscious? We've got options.</div>
+</div>
+
+<div class="container">
+
+    <!-- INTRO TEXT -->
+    <div class="intro-text">
+        <strong>Here's the truth:</strong> Where you live in Delhi completely changes your experience. Live near metro? Your commute is 15 min. Live far from work? It's 1.5 hours. Different zones have different vibes, costs, and communities. This guide helps you choose smart.
+    </div>
+
+    <!-- BUDDY INSIGHT -->
+    <div class="buddy-insight">
+        <strong>🤝 City Buddy Insight:</strong> Don't pick a zone randomly. Your choice of where to live affects your social circle, commute time, budget, and happiness. Spend 10 minutes here. Read about each zone. Find YOUR match. Best decision you can make right now.
+    </div>
+
+    <!-- ZONE OPTIONS -->
+        <div class="zone-selector">
+        <div class="zone-option" th:each="zone : ${zones}">
+            <div class="zone-emoji">??</div>
+            <div class="zone-name" th:text="${zone.name}"></div>
+            <div class="zone-tagline" th:if="${zone.tagline}" th:text="${zone.tagline}"></div>
+            <div class="audience-badge" th:if="${zone.bestFor}" th:text="${zone.bestFor}"></div>
+            <div class="audience-badge" th:if="${zone.zoneType != null && zone.zoneType.name() == 'NCR_COMMUTER'}">NCR Commuter Belt</div>
+            <div class="zone-description" th:text="${zone.description}"></div>
+            <div class="zone-highlights" th:if="${zone.commuteReality != null || zone.affordabilityNotes != null}">
+                <strong>Commute:</strong> <span th:text="${zone.commuteReality}"></span><br>
+                <strong>Affordability:</strong> <span th:text="${zone.affordabilityNotes}"></span>
+            </div>
+            <div class="zone-highlights" th:if="${zone.highlights != null}">
+                <strong>Highlights:</strong>
+                <span th:text="${zone.highlights}"></span>
+            </div>
+            <a class="zone-link" th:href="@{'/delhi/' + ${#strings.toLowerCase(zone.name).replace(' ', '-')}}">Explore <span th:text="${zone.name}"></span> ?</a>
+        </div>
+    </div>
+
+
+    <div class="compatibility-section">
+        <h3>🎯 Which Zone is Right for YOU?</h3>
+        <p style="color: #666; line-height: 1.8; margin-bottom: 25px;">
+            Use this quick check to find your best match:
+        </p>
+
+        <div class="compatibility-grid">
+            <div style="background: white; padding: 20px; border-radius: 8px; border-left: 4px solid #e74c3c;">
+                <strong style="color: #e74c3c;">You Just Got a Job in IT</strong>
+                <span>→ Noida or East Delhi (metro connected, affordable, startup vibes)</span>
+            </div>
+
+            <div style="background: white; padding: 20px; border-radius: 8px; border-left: 4px solid #27ae60;">
+                <strong style="color: #27ae60;">You're Joining College</strong>
+                <span>→ Greater Noida or East Delhi (budget-friendly, hostel options, young crowd)</span>
+            </div>
+
+            <div style="background: white; padding: 20px; border-radius: 8px; border-left: 4px solid #2980b9;">
+                <strong style="color: #2980b9;">You're a Senior Professional</strong>
+                <span>→ Central or South Delhi (professional vibe, established neighborhoods, safety)</span>
+            </div>
+
+            <div style="background: white; padding: 20px; border-radius: 8px; border-left: 4px solid #f39c12;">
+                <strong style="color: #f39c12;">You Want Nightlife & Socializing</strong>
+                <span>→ South Delhi or Central Delhi (cafes, bars, young energy)</span>
+            </div>
+
+            <div style="background: white; padding: 20px; border-radius: 8px; border-left: 4px solid #9b59b6;">
+                <strong style="color: #9b59b6;">Budget is Tight</strong>
+                <span>→ Greater Noida, West Delhi, or East Delhi (cheapest options)</span>
+            </div>
+
+            <div style="background: white; padding: 20px; border-radius: 8px; border-left: 4px solid #1abc9c;">
+                <strong style="color: #1abc9c;">You Prioritize Safety & Peace</strong>
+                <span>→ Noida or South Delhi (planned areas, safer neighborhoods)</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- FINAL ADVICE -->
+    <div style="background: #f4ecf7; border-left: 4px solid #9b59b6; padding: 25px; border-radius: 8px; margin: 60px 0; color: #2c3e50;">
+        <h3 style="color: #9b59b6; margin-top: 0;">💡 Before You Decide...</h3>
+        <p><strong>Visit if possible:</strong> Spend 1 hour in each zone you're considering. Walk around. Feel the vibe. Check a market. Talk to locals.</p>
+        <p><strong>Check commute time:</strong> Use Google Maps. Check travel time to your office/college during PEAK hours (8-9am). That's your real commute.</p>
+        <p><strong>Room hunt on:</strong> LocalCircles, Facebook groups, OLX. Message multiple rentals. Negotiate. Visit before paying.</p>
+        <p style="margin-bottom: 0;"><strong>Trust your gut:</strong> If a place feels off, it probably is. Keep looking. Right neighborhood = happier life.</p>
+    </div>
+
+    <!-- OTHER STEPS -->
+    <div style="background: #f8f9fa; padding: 40px; border-radius: 12px; text-align: center; margin: 60px 0;">
+        <h3 style="color: #2c3e50;">Next Steps in Your Onboarding</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 25px;">
+            <a href="/new-to-city/commute-basics" style="background: linear-gradient(135deg, #16a085 0%, #117a65 100%); color: white; padding: 15px 25px; border-radius: 8px; text-decoration: none; font-weight: 600;">Step 2: Commute Basics →</a>
+            <a href="/new-to-city/eat-cheap" style="background: linear-gradient(135deg, #27ae60 0%, #229954 100%); color: white; padding: 15px 25px; border-radius: 8px; text-decoration: none; font-weight: 600;">Step 3: Eat Cheap →</a>
+            <a href="/new-to-city/explore-weekends" style="background: linear-gradient(135deg, #2980b9 0%, #1a5276 100%); color: white; padding: 15px 25px; border-radius: 8px; text-decoration: none; font-weight: 600;">Step 4: Weekend Ideas →</a>
+        </div>
+    </div>
+
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>
+
+
+

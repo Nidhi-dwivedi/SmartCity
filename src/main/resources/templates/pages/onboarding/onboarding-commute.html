@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Commute Basics 101 - Your Transport Guide | Delhi City Guide</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .commute-basics-hero {
+            background: linear-gradient(135deg, #2c3e50 0%, #1a7f7e 100%);
+            color: white;
+            padding: 60px 40px;
+        }
+
+        .commute-basics-hero h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .commute-basics-hero .tagline {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .section-block {
+            background: white;
+            border-radius: 12px;
+            padding: 35px;
+            margin: 40px 0;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #1a7f7e;
+        }
+
+        .section-title {
+            font-size: 1.6em;
+            color: #2c3e50;
+            margin: 0 0 20px 0;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 12px;
+        }
+
+        .buddy-tip {
+            background: #e8f9f8;
+            border-left: 4px solid #1a7f7e;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            color: #2c3e50;
+            line-height: 1.7;
+        }
+
+        .buddy-tip strong {
+            color: #1a7f7e;
+        }
+
+        .transport-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .transport-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-top: 3px solid #1a7f7e;
+        }
+
+        .transport-card h4 {
+            color: #1a7f7e;
+            margin: 0 0 12px 0;
+        }
+
+        .transport-card p {
+            color: #666;
+            margin: 8px 0;
+            font-size: 0.95em;
+        }
+
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        .step-list li {
+            padding: 15px 20px;
+            background: #f8f9fa;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #d4af37;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .step-list li strong {
+            color: #1a7f7e;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .comparison-item {
+            padding: 20px;
+            border-radius: 8px;
+            background: #f8f9fa;
+        }
+
+        .comparison-item h4 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+
+        .comparison-item ul {
+            margin: 10px 0;
+            padding-left: 25px;
+            color: #666;
+        }
+
+        .comparison-item li {
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+
+        .money-saver {
+            background: #d5f4e6;
+            border-left: 4px solid #27ae60;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            color: #2c3e50;
+        }
+
+        .money-saver strong {
+            color: #27ae60;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin: 20px 0;
+        }
+
+        th {
+            background: #1a7f7e;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            color: #666;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        @media (max-width: 768px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .commute-basics-hero {
+                padding: 40px 20px;
+            }
+
+            .commute-basics-hero h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<!-- HERO -->
+<div class="commute-basics-hero">
+    <h1>🚇 Commute Basics 101</h1>
+    <div class="tagline">No jargon. Just practical transport knowledge for first-timers.</div>
+</div>
+
+<div class="container">
+
+    <!-- INTRO -->
+    <div class="buddy-tip">
+        <strong>🤝 City Buddy Moment:</strong> Let's be honest: Delhi traffic is chaos. But your commute doesn't have to be. Once you understand the transport options (metro, autos, buses), you'll move confidently. This guide explains each mode, when to use it, and how to save money while doing it. No technical jargon. Pure practical advice.
+    </div>
+
+    <!-- SECTION 1: YOUR TRANSPORT OPTIONS -->
+    <div class="section-block">
+        <h2 class="section-title">🚗 Your Transport Choices (Quick Overview)</h2>
+
+        <div class="transport-grid">
+            <div class="transport-card">
+                <h4>🚆 Delhi Metro</h4>
+                <p><strong>Cost:</strong> ₹10-30/ride</p>
+                <p><strong>Speed:</strong> 8-15 min between stations</p>
+                <p><strong>Best for:</strong> Daily commute, long distances</p>
+                <p><strong>Pro:</strong> Reliable, clean, AC</p>
+                <p><strong>Con:</strong> Crowded during peak hours</p>
+            </div>
+
+            <div class="transport-card">
+                <h4>🛵 Auto-Rickshaw</h4>
+                <p><strong>Cost:</strong> ₹50-150/ride</p>
+                <p><strong>Speed:</strong> Variable (traffic dependent)</p>
+                <p><strong>Best for:</strong> Short 1-3 km trips</p>
+                <p><strong>Pro:</strong> Direct route, seat guaranteed</p>
+                <p><strong>Con:</strong> Negotiation needed, AC varies</p>
+            </div>
+
+            <div class="transport-card">
+                <h4>🚌 Bus (DTC)</h4>
+                <p><strong>Cost:</strong> ₹5-20/ride</p>
+                <p><strong>Speed:</strong> Slowest but cheapest</p>
+                <p><strong>Best for:</strong> Budget travel, exploring</p>
+                <p><strong>Pro:</strong> Super cheap, covers everywhere</p>
+                <p><strong>Con:</strong> Very crowded, unpredictable</p>
+            </div>
+
+            <div class="transport-card">
+                <h4>🚕 Uber/Ola</h4>
+                <p><strong>Cost:</strong> ₹100-300/ride</p>
+                <p><strong>Speed:</strong> Fast, direct</p>
+                <p><strong>Best for:</strong> Late night, first visits,  luggage</p>
+                <p><strong>Pro:</strong> Safe, comfortable, trackable</p>
+                <p><strong>Con:</strong> Expensive, surge pricing</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 2: FIRST WEEK TRANSPORT PLAN -->
+    <div class="section-block">
+        <h2 class="section-title">📅 Your First Week Transport Strategy</h2>
+
+        <div class="comparison-grid">
+            <div class="comparison-item">
+                <h4>Day 1-2: Arrival</h4>
+                <ul>
+                    <li>Take Uber/Ola from airport (safe, fixed price)</li>
+                    <li>Cost: ₹300-500</li>
+                    <li>Why: You're tired, luggage to carry, don't know routes yet</li>
+                    <li>Learn: Observe how autos/metro work</li>
+                </ul>
+            </div>
+
+            <div class="comparison-item">
+                <h4>Day 2-3: Get Smart Card</h4>
+                <ul>
+                    <li>Go to nearest metro station</li>
+                    <li>Get Delhi Metro Smart Card (₹200)</li>
+                    <li>Load ₹500 on it</li>
+                    <li>Take your first 2-3 metro rides (10am-1pm, less crowded)</li>
+                </ul>
+            </div>
+
+            <div class="comparison-item">
+                <h4>Day 4-5: Branch Out</h4>
+                <ul>
+                    <li>Use metro for 2-3 longer trips</li>
+                    <li>Try 1 auto ride for short distance</li>
+                    <li>Feel confident. You're learning fast.</li>
+                    <li>Practice: Direct auto driver show route on phone first</li>
+                </ul>
+            </div>
+
+            <div class="comparison-item">
+                <h4>Day 6-7: Go Full Local</h4>
+                <ul>
+                    <li>Use combo: metro + auto (most efficient)</li>
+                    <li>Try 1 bus ride (daytime, less crowded hour)</li>
+                    <li>Walk your neighborhood (1-2 km)</li>
+                    <li>Congratulations! You can commute like a local now.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 3: METRO SIMPLIFIED -->
+    <div class="section-block">
+        <h2 class="section-title">🚆 (Simplified) Path to Metro Mastery</h2>
+
+        <ul class="step-list">
+            <li><strong>Step 1: Get a Smart Card</strong> - Go to customer care counter at any metro station. Cost: ₹200. Takes 5 min. Bring ID (passport, rental agreement, anything).</li>
+            <li><strong>Step 2: Load Money</strong> - Load ₹500-1000 on your card at ticket machine. Each ride deducts automatically. No queues.</li>
+            <li><strong>Step 3: Check Your Route</strong> - Use Google Maps. Set start and destination. It shows meta line, stops, and time.</li>
+            <li><strong>Step 4: Board Train</strong> - Go to platform. Check signage for your line color. Board. Listen for stop announcements or use phone.</li>
+            <li><strong>Step 5: Get Down</strong> - Ring bell when approaching stop. Exit train. Tap card on exit gate. Done!</li>
+        </ul>
+
+        <div class="buddy-tip">
+            <strong>👥 Pro Tip:</strong> Women: Use women-only coaches (usually first 2-3 cars). Everyone: If confused, ask a local. "Mujhe X station jana hai" (I need to go to X station). They help!
+        </div>
+    </div>
+
+    <!-- SECTION 4: AUTO BASICS -->
+    <div class="section-block">
+        <h2 class="section-title">🛵 Autos: The Negotiation Dance</h2>
+
+        <ul class="step-list">
+            <li><strong>Where to Find:</strong> Every metro exit has auto stand. Point at destination. Ask "Kitne ka hai?" (How much?).</li>
+            <li><strong>Negotiate:</strong> He quotes high. Counter-offer 60% of his price. You meet in middle. That's fair.</li>
+            <li><strong>Meter Option:</strong> If he agrees, you can ask for meter. It's legally binding, but most use it only for short rides.</li>
+            <li><strong>Know Fair Rates:</strong> 1-2 km = ₹50-70, 2-5 km = ₹80-120, 5+ km = consider metro or Uber.</li>
+            <li><strong>Payment:</strong> Keep exact cash. If he says "no change," walk to another auto. Seriously.</li>
+        </ul>
+
+        <div class="money-saver">
+            <strong>💰 Money Hack:</strong> Use autos ONLY for 1-3 km trips. For longer distances, metro is cheaper & faster. Combine both: Metro to general area, then auto for last-mile. Perfect strategy!
+        </div>
+    </div>
+
+    <!-- SECTION 5: TIMING MATTERS -->
+    <div class="section-block">
+        <h2 class="section-title">⏰ Peak Hours Impact (Plan Accordingly)</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Time Slot</th>
+                    <th>Metro Status</th>
+                    <th>Auto Fares</th>
+                    <th>Recommendation</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>6:30-7:30 AM</strong></td>
+                    <td>Starting to fill</td>
+                    <td>Normal</td>
+                    <td>✅ Okay to commute</td>
+                </tr>
+                <tr>
+                    <td><strong>7:30-9:30 AM</strong></td>
+                    <td>🚨 PACKED</td>
+                    <td>+20% (busy)</td>
+                    <td>❌ Avoid if possible</td>
+                </tr>
+                <tr>
+                    <td><strong>10 AM-1 PM</strong></td>
+                    <td>✅ SWEET SPOT</td>
+                    <td>Normal/Low</td>
+                    <td>✅ BEST TIME</td>
+                </tr>
+                <tr>
+                    <td><strong>1-5 PM</strong></td>
+                    <td>Quiet-ish</td>
+                    <td>Normal</td>
+                    <td>✅ Great for travel</td>
+                </tr>
+                <tr>
+                    <td><strong>5-8 PM</strong></td>
+                    <td>🚨 PACKED AGAIN</td>
+                    <td>+20-30%</td>
+                    <td>⚠️ Busy but navigable</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="buddy-tip">
+            <strong>📌 Golden Rule:</strong> If your office/college timing is flexible, commute 10am-1pm or 2-4pm. Your sanity is worth flexibility. If fixed timing, adjust & survive peak hours (everyone does).
+        </div>
+    </div>
+
+    <!-- SECTION 6: MONEY MATH -->
+    <div class="section-block">
+        <h2 class="section-title">💰 Budget Breakdown (Monthly Commute Cost)</h2>
+
+        <div style="background: #f8f9fa; padding: 25px; border-radius: 8px; margin: 20px 0;">
+            <p style="color: #666; margin: 0;">Assume 2 commutes/day, 24 working days/month:</p>
+        </div>
+
+        <div class="transport-grid" style="margin-top: 20px;">
+            <div style="background: white; padding: 20px; border-radius: 8px; border: 2px solid #27ae60;">
+                <h4 style="color: #27ae60; margin-top: 0;">🚆 Metro (Cheapest)</h4>
+                <p><strong>Per ride:</strong> ₹15 (avg)</p>
+                <p><strong>Per month:</strong> ₹720</p>
+                <p><strong>Per year:</strong> ₹8,640</p>
+                <p style="margin-bottom: 0; color: #888; font-size: 0.9em;">Can't beat this!</p>
+            </div>
+
+            <div style="background: white; padding: 20px; border-radius: 8px; border: 2px solid #f39c12;">
+                <h4 style="color: #f39c12; margin-top: 0;">🛵 Auto Combo</h4>
+                <p><strong>Per ride:</strong> ₹100 (avg)</p>
+                <p><strong>Per month:</strong> ₹4,800</p>
+                <p><strong>Per year:</strong> ₹57,600</p>
+                <p style="margin-bottom: 0; color: #888; font-size: 0.9em;">For short trips or urgency</p>
+            </div>
+
+            <div style="background: white; padding: 20px; border-radius: 8px; border: 2px solid #e74c3c;">
+                <h4 style="color: #e74c3c; margin-top: 0;">🚕 Uber/Ola</h4>
+                <p><strong>Per ride:</strong> ₹200 (avg)</p>
+                <p><strong>Per month:</strong> ₹9,600</p>
+                <p><strong>Per year:</strong> ₹115,200</p>
+                <p style="margin-bottom: 0; color: #888; font-size: 0.9em;">Only for special cases</p>
+            </div>
+        </div>
+
+        <div class="buddy-tip" style="margin-top: 30px;">
+            <strong>🎯 Smart Strategy:</strong> Use metro 80% of the time. Autos 15% (for short trips/luggage). Uber 5% (late night/emergencies). Your monthly commute cost: ₹1,500-2,000. That's actually reasonable!
+        </div>
+    </div>
+
+    <!-- FINAL TIPS -->
+    <div class="section-block">
+        <h2 class="section-title">✨ Pro Commuter Tips (Steal These)</h2>
+
+        <ul class="step-list">
+            <li><strong>Download offline maps:</strong> Google Maps + Delhi Metro app on your phone. Check routes before commuting. No data loss = no stress.</li>
+            <li><strong>Earphones low volume:</strong> Keep aware of surroundings. Situational awareness > music.</li>
+            <li><strong>Keep phone charged:</strong> Always. Non-negotiable. Battery = navigation = survival.</li>
+            <li><strong>Know 2-3 key metro lines:</strong> Blue line (goes everywhere), Yellow line (north-south), Red line (east). Memorize stops on your line only.</li>
+            <li><strong>Befriend your route:</strong> After 1 week, you'll autopilot. Don't fight it. Let your body remember the route.</li>
+            <li><strong>Chat with co-commuters:</strong> Best friends often start as "random person next to me on metro." Not always, but sometimes!</li>
+        </ul>
+    </div>
+
+    <!-- NEXT STEPS -->
+    <div style="background: #f0faf8; padding: 40px; border-radius: 12px; text-align: center; margin: 60px 0;">
+        <h3 style="color: #2c3e50;">Next: Learn to Eat Cheap</h3>
+        <p style="color: #666; margin-bottom: 25px;">Now that you know how to move around, let's tackle food. Where to eat, what to order, and how to stay under ₹300/day.</p>
+        <a href="/new-to-city/eat-cheap" style="display: inline-block; background: linear-gradient(135deg, #27ae60 0%, #229954 100%); color: white; padding: 15px 35px; border-radius: 8px; text-decoration: none; font-weight: 600;">Step 3: Eat Cheap →</a>
+    </div>
+
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>
+
+

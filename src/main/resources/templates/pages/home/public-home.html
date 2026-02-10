@@ -1,0 +1,121 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Welcome | SmartCity Delhi</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .landing-hero {
+            background: linear-gradient(135deg, #1b2a34 0%, #1a7f7e 100%);
+            color: white;
+            padding: 90px 60px;
+            text-align: center;
+        }
+
+        .landing-hero h1 {
+            color: white;
+            font-size: 3.4em;
+            margin-bottom: 15px;
+        }
+
+        .landing-hero p {
+            color: rgba(255, 255, 255, 0.92);
+            font-size: 1.15em;
+            max-width: 720px;
+            margin: 0 auto 30px auto;
+        }
+
+        .landing-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .landing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            margin: 60px 0;
+        }
+
+        .landing-card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid #1a7f7e;
+        }
+
+        .landing-preview {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 50px 0;
+        }
+
+        .landing-preview img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .landing-hero {
+                padding: 60px 25px;
+            }
+            .landing-hero h1 {
+                font-size: 2.2em;
+            }
+            .landing-preview {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<section class="landing-hero">
+    <h1>Welcome to Delhi–NCR</h1>
+    <p>This isn’t a travel guide. It’s a **City Buddy** for people moving here. Clear, honest guidance to help you settle fast.</p>
+    <div class="landing-actions">
+        <a class="btn" href="/register">Create Account</a>
+        <a class="btn" href="/login">Login</a>
+        <a class="btn" href="/new-to-city">Start Onboarding</a>
+    </div>
+</section>
+
+<div class="container">
+
+    <div class="landing-grid">
+        <div class="landing-card">
+            <h3>Pick Your Zone</h3>
+            <p>Delhi is not one city. We split zones into lifestyle categories so you choose smart, not randomly.</p>
+        </div>
+        <div class="landing-card">
+            <h3>Commute Without Confusion</h3>
+            <p>Metro basics, peak hour reality, autos and buses explained like a local would.</p>
+        </div>
+        <div class="landing-card">
+            <h3>Spend Less, Live Better</h3>
+            <p>Food under ₹200, budget areas to live, free hangouts. Built for freshers and students.</p>
+        </div>
+    </div>
+
+    <h2>What It Feels Like</h2>
+    <p class="subtitle">Real daily‑life guidance, not tourist fluff.</p>
+    <div class="landing-preview">
+        <img src="/images/zones/old-delhi.jpeg" alt="Old Delhi">
+        <img src="/images/zones/south-delhi.jpeg" alt="South Delhi">
+        <img src="/images/zones/noida.jpeg" alt="Noida">
+    </div>
+
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+
+</body>
+</html>
+

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Budget Finds - Fun Without Killing Your Stipend | Delhi City Guide</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .budget-hero {
+            background: linear-gradient(135deg, #1a7f7e 0%, #2c3e50 100%);
+            color: white;
+            padding: 70px 40px;
+            text-align: center;
+        }
+
+        .budget-hero h1 {
+            font-size: 2.8em;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .budget-hero .tagline {
+            font-size: 1.2em;
+            opacity: 0.95;
+            margin-bottom: 25px;
+        }
+
+        .budget-hero .subtitle {
+            font-size: 1em;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .budget-sections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .budget-card {
+            background: white;
+            border-radius: 12px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border-top: 4px solid #1a7f7e;
+        }
+
+        .budget-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 28px rgba(26, 127, 126, 0.15);
+        }
+
+        .budget-card-emoji {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .budget-card h3 {
+            font-size: 1.5em;
+            color: #2c3e50;
+            margin: 15px 0;
+        }
+
+        .budget-card p {
+            color: #666;
+            margin: 15px 0 20px 0;
+            line-height: 1.6;
+        }
+
+        .budget-card a {
+            display: inline-block;
+            background: linear-gradient(135deg, #2c3e50 0%, #1a7f7e 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .budget-card a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(26, 127, 126, 0.3);
+        }
+
+        .budget-tips {
+            background: #f8f9fa;
+            border-left: 4px solid #d4af37;
+            padding: 30px;
+            border-radius: 8px;
+            margin: 60px 0;
+        }
+
+        .budget-tips h3 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+
+        .tips-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .tip-item {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 3px solid #d4af37;
+        }
+
+        .tip-item strong {
+            color: #2c3e50;
+        }
+
+        .tip-item p {
+            margin: 8px 0 0 0;
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            margin: 30px 0;
+        }
+
+        .place-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .place-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 20px rgba(26, 127, 126, 0.12);
+        }
+
+        .place-card-body {
+            padding: 20px;
+        }
+
+        .place-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 0 0 8px 0;
+        }
+
+        .place-zone {
+            color: #1a7f7e;
+            font-size: 0.85em;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .place-desc {
+            color: #666;
+            font-size: 0.9em;
+            line-height: 1.5;
+            margin: 12px 0;
+        }
+
+        .place-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 12px 0;
+            color: #f39c12;
+            font-weight: 600;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #2c3e50 0%, #1a7f7e 100%);
+            color: white;
+            padding: 60px 40px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .cta-section h2 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .cta-section p {
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            padding: 14px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cta-primary {
+            background: #d4af37;
+            color: #2c3e50;
+        }
+
+        .cta-primary:hover {
+            background: #d9ba49;
+            transform: translateY(-2px);
+        }
+
+        .cta-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+        }
+
+        .cta-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .buddy-callout {
+            background: #e8f9f8;
+            border-left: 4px solid #1a7f7e;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            color: #2c3e50;
+        }
+
+        .buddy-callout strong {
+            color: #1a7f7e;
+        }
+
+        @media (max-width: 768px) {
+            .budget-hero {
+                padding: 50px 20px;
+            }
+
+            .budget-hero h1 {
+                font-size: 2em;
+            }
+
+            .budget-sections {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR (from existing style) -->
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<!-- HERO SECTION -->
+<div class="budget-hero">
+    <h1>💸 Budget Finds</h1>
+    <div class="tagline">Fun Without Killing Your Stipend</div>
+    <div class="subtitle">
+        For freshers, students, and travelers on a tight budget. Real recommendations. Honest prices. Zero corporate BS.
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- BUDDY INTRO -->
+    <div class="buddy-callout">
+        <strong>🤝 City Buddy Says:</strong> Salary hasn't hit yet? Stipend running dry? Welcome! Delhi has amazing food, hangouts, and experiences that won't drain your account. Here's your guide to eating well, exploring cheap, and having genuine fun in the city. You've got this! 💪
+    </div>
+
+    <!-- MAIN CATEGORIES -->
+    <div class="budget-sections">
+        <div class="budget-card">
+            <div class="budget-card-emoji">🍔</div>
+            <h3>Eats Under ₹200</h3>
+            <p>Meals that taste incredible without the price tag. Your stipend's best friend.</p>
+            <a th:href="@{/budget-finds/eats}">Explore Cheap Eats →</a>
+        </div>
+
+        <div class="budget-card">
+            <div class="budget-card-emoji">☕</div>
+            <h3>Cafes Under ₹300</h3>
+            <p>Good coffee, free WiFi, cool vibes. Study spots that don't cost a fortune.</p>
+            <a th:href="@{/budget-finds/eats}">Find Budget Cafes →</a>
+        </div>
+
+        <div class="budget-card">
+            <div class="budget-card-emoji">🌿</div>
+            <h3>Free Hangout Spots</h3>
+            <p>Parks, gardens, riverside walks. Maximum vibes, zero rupees.</p>
+            <a th:href="@{/budget-finds/hangouts}">Zero-Cost Hangouts →</a>
+        </div>
+    </div>
+
+    <!-- BUDDY TIPS SECTION -->
+    <div class="budget-tips">
+        <h3>💡 Insider Tips to Save More Money</h3>
+        <div class="tips-list">
+    <div class="tip-item" th:each="tip : ${moneyTips}">
+        <strong th:text="${tip.title}"></strong>
+        <p th:text="${tip.body}"></p>
+    </div>
+</div>
+
+    <!-- BUDGET-FRIENDLY AREAS TO LIVE (CONTENT ONLY) -->
+    <div class="budget-tips" th:if="${budgetAreas != null}">
+        <h3>Budget-Friendly Areas to Live</h3>
+        <div class="tips-list">
+            <div class="tip-item" th:each="area : ${budgetAreas}">
+                <strong th:text="${area.title}"></strong>
+                <p th:text="${area.body}"></p>
+            </div>
+        </div>
+    </div>
+<!-- TOP BUDGET CAFES SECTION -->
+    <div style="margin-top: 80px;">
+        <h2 style="text-align: center; color: #2c3e50; margin-bottom: 40px;">☕ Popular Budget Cafes Right Now</h2>
+        <div class="cards-grid" th:if="${budgetCafes.size() > 0}">
+            <div class="place-card" th:each="cafe : ${budgetCafes}">
+                <div class="place-card-body">
+                    <h4 class="place-title" th:text="${cafe.name}"></h4>
+                    <div class="place-zone" th:text="${cafe.zone.name}"></div>
+                    <p class="place-desc" th:text="${#strings.abbreviate(cafe.description, 100)}"></p>
+                    <div class="place-rating">
+                        <span>⭐ <span th:text="${#numbers.formatDecimal(cafe.rating, 1, 1)}"></span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FREE ATTRACTIONS SECTION -->
+    <div style="margin-top: 80px;">
+        <h2 style="text-align: center; color: #2c3e50; margin-bottom: 40px;">🌿 Free / Super Cheap Hangout Spots</h2>
+        <div class="cards-grid" th:if="${freeAttractions.size() > 0}">
+            <div class="place-card" th:each="attr : ${freeAttractions}">
+                <div class="place-card-body">
+                    <h4 class="place-title" th:text="${attr.name}"></h4>
+                    <div class="place-zone" th:text="${attr.zone.name}"></div>
+                    <p class="place-desc" th:text="${#strings.abbreviate(attr.description, 100)}"></p>
+                    <div class="place-rating">
+                        <span>⭐ <span th:text="${#numbers.formatDecimal(attr.rating, 1, 1)}"></span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BUDGET HOTELS FOR CRASHES -->
+    <div style="margin-top: 80px; margin-bottom: 80px;">
+        <h2 style="text-align: center; color: #2c3e50; margin-bottom: 40px;">🏨 Emergency Crashes Under ₹1500/night</h2>
+        <div class="cards-grid" th:if="${budgetHotels.size() > 0}">
+            <div class="place-card" th:each="hotel : ${budgetHotels}">
+                <div class="place-card-body">
+                    <h4 class="place-title" th:text="${hotel.name}"></h4>
+                    <div class="place-zone" th:text="${hotel.zone.name}"></div>
+                    <p class="place-desc" th:text="${#strings.abbreviate(hotel.description, 100)}"></p>
+                    <div class="place-rating">
+                        <span>⭐ <span th:text="${#numbers.formatDecimal(hotel.rating, 1, 1)}"></span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FINAL CTA -->
+    <div class="cta-section">
+        <h2>Ready to Explore Delhi?</h2>
+        <p>You've got the budget guide. Now check out commute basics and where to live!</p>
+        <div class="cta-buttons">
+            <a href="/commute" class="cta-btn cta-primary">How to Move Around 🚇</a>
+            <a href="/new-to-city/where-to-live" class="cta-btn cta-secondary">Where Should I Live? 🏠</a>
+        </div>
+    </div>
+
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>
+
+
+

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>DTC Buses Guide - Routes, Tips & Honest Pros/Cons | Delhi City Guide</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .buses-hero {
+            background: linear-gradient(135deg, #2980b9 0%, #1a5276 100%);
+            color: white;
+            padding: 60px 40px;
+        }
+
+        .buses-hero h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .buses-hero .tagline {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .section-block {
+            background: white;
+            border-radius: 12px;
+            padding: 35px;
+            margin: 40px 0;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #2980b9;
+        }
+
+        .section-title {
+            font-size: 1.6em;
+            color: #2c3e50;
+            margin: 0 0 20px 0;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 12px;
+        }
+
+        .buddy-tip {
+            background: #eaf2f8;
+            border-left: 4px solid #2980b9;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            color: #2c3e50;
+            line-height: 1.7;
+        }
+
+        .buddy-tip strong {
+            color: #2980b9;
+        }
+
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        .step-list li {
+            padding: 15px 20px;
+            background: #f8f9fa;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #d4af37;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .step-list li strong {
+            color: #2980b9;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .info-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-top: 3px solid #2980b9;
+        }
+
+        .info-card h4 {
+            color: #2980b9;
+            margin: 0 0 10px 0;
+        }
+
+        .info-card p {
+            color: #666;
+            margin: 0;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .pros {
+            background: #d5f4e6;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #27ae60;
+        }
+
+        .cons {
+            background: #fadbd8;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #e74c3c;
+        }
+
+        .pros h4,
+        .cons h4 {
+            margin-top: 0;
+        }
+
+        .pros h4 {
+            color: #27ae60;
+        }
+
+        .cons h4 {
+            color: #e74c3c;
+        }
+
+        .pros ul,
+        .cons ul {
+            margin: 10px 0;
+            padding-left: 25px;
+            color: #333;
+        }
+
+        .pros li,
+        .cons li {
+            margin-bottom: 8px;
+        }
+
+        .warning-box {
+            background: #fdeaea;
+            border-left: 4px solid #c0392b;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            color: #2c3e50;
+        }
+
+        .warning-box strong {
+            color: #c0392b;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin: 20px 0;
+        }
+
+        th {
+            background: #2980b9;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            color: #666;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        @media (max-width: 768px) {
+            .pros-cons {
+                grid-template-columns: 1fr;
+            }
+
+            .buses-hero {
+                padding: 40px 20px;
+            }
+
+            .buses-hero h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<!-- HERO -->
+<div class="buses-hero">
+    <h1>🚌 DTC Buses: The Cheapest Way Around</h1>
+    <div class="tagline">Delhi's public transportation truth: cheap, chaotic, but it works. Here's how.</div>
+</div>
+
+<div class="container">
+
+    <!-- INTRO -->
+    <div class="buddy-tip">
+        <strong>🤝 City Buddy Moment:</strong> Buses are the lifeline for budget travelers. ₹5-20 per ride? You can't beat it. But real talk: they'll test your patience. Overcrowded during peak hours. Routes can be confusing. Cleanliness varies. BUT—millions of Delhiites bus daily. You absolutely can too. This guide gives you the real deal: when they're worth it, how to navigate, and what to actually expect.
+    </div>
+
+    
+    <!-- BUS BASICS (DATA-DRIVEN) -->
+    <div class="section-block" th:if="${busTips != null}">
+        <h2 class="section-title">Bus Basics (Quick Start)</h2>
+        <div class="info-grid">
+            <div class="info-card" th:each="section : ${busTips}">
+                <h4 th:text="${section.title}"></h4>
+                <ul>
+                    <li th:each="b : ${section.bullets}" th:text="${b}"></li>
+                </ul>
+                <p th:if="${section.note}" th:text="${section.note}"></p>
+            </div>
+        </div>
+    </div>
+    <!-- SECTION 1: WHAT ARE DTC BUSES -->
+    <div class="section-block">
+        <h2 class="section-title">🚌 What is DTC? (Delhi Transport Corporation)</h2>
+
+        <p style="color: #666; margin-bottom: 20px; line-height: 1.8;">
+            <strong>DTC</strong> = Delhi's government-run bus system. There's also <strong>DMRC</strong> (feeder buses), <strong>private buses</strong>, and <strong>e-buses</strong> (new, eco-friendly). For beginners, focus on DTC: most reliable, most routes, cheapest.
+        </p>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h4>🚌 DTC Bus</h4>
+                <p><strong>Cheap:</strong> ₹5-20. <strong>Routes:</strong> Entire Delhi. <strong>Crowded:</strong> Very, during rush hours. <strong>Predictable:</strong> Loosely on time.</p>
+            </div>
+            <div class="info-card">
+                <h4>🚌 DMRC Feeder</h4>
+                <p><strong>Connection:</strong> Buses connecting metro stations to areas metro doesn't reach. <strong>Cost:</strong> ₹5-10. <strong>Benefit:</strong> Less crowded than DTC.</p>
+            </div>
+            <div class="info-card">
+                <h4>🚌 E-Buses (New)</h4>
+                <p><strong>Modern:</strong> AC, clean, quiet. <strong>Cost:</strong> ₹15-25. <strong>Routes:</strong> Major highways, premium routes. <strong>Best for:</strong> Long-distance comfort.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 2: BASICS -->
+    <div class="section-block">
+        <h2 class="section-title">📍 Bus Basics: Routes, Numbers & Finding Your Bus</h2>
+
+        <h3 style="color: #2980b9; margin: 20px 0;">Understanding Bus Numbers</h3>
+        <p style="color: #666; margin-bottom: 20px;">
+            <strong>Example:</strong> Bus 7, 7A, 409, 620. The number doesn't follow logic. You can't guess a route from the number. You MUST search it.
+        </p>
+
+        <h3 style="color: #2980b9; margin: 20px 0;">How to Find Your Route</h3>
+        <ol style="color: #666; line-height: 1.8; padding-left: 25px; margin-bottom: 20px;">
+            <li><strong>Google Maps:</strong> Set your pickup location and destination. Google shows bus routes available. This is your #1 tool.</li>
+            <li><strong>Bus Stops:</strong> Physical bus stops have route maps (sometimes). But they're outdated. Don't rely on them.</li>
+            <li><strong>Ask Local:</strong> Literally ask someone at the bus stop "Is this bus going to [place]?" Locals know everything.</li>
+            <li><strong>Bus Display:</strong> Every bus has a digital/manual display showing route. Check destination before boarding.</li>
+        </ol>
+
+        <div class="buddy-tip">
+            <strong>💡 Pro Tip:</strong> Save 2-3 bus numbers that connect to places you frequently go. Memorize them. After 2 weeks, you'll know your commute buses like locals do.
+        </div>
+    </div>
+
+    <!-- SECTION 3: HOW TO USE -->
+    <div class="section-block">
+        <h2 class="section-title">🎫 Step-by-Step: Your First Bus Ride</h2>
+
+        <ul class="step-list">
+            <li><strong>Find bus stop:</strong> Red sign with "Bus Stop" written. Or just ask "Where's the bus stand?"</li>
+            <li><strong>Check route:</strong> Confirm your bus stops there. Ask local or check Google.</li>
+            <li><strong>Wait:</strong> Buses don't follow exact timing. Can be 5 min or 20 min late. Patience is key.</li>
+            <li><strong>Identify your bus:</strong> Bus number is written on front. Make sure it's the right one (numbers can look similar at distance).</li>
+            <li><strong>Board:</strong> Stand aside. Let people get down first. Then board. There's always space (squeezed but space). Push politely through.</li>
+            <li><strong>Pay conductor:</strong> Once inside, find the conductor (guy/woman in uniform, collecting money). Tell them your destination. Pay fare (₹5-20 depending on distance).</li>
+            <li><strong>Get ticket/receipt:</strong> Take the ticket. Useful if you forget stop number (conductor asks "Aur kitna door?" = How further? You show ticket).</li>
+            <li><strong>Watch for your stop:</strong> Listen for announcements. Better yet, ask conductor "Mujhe X stop pe bulana" (Tell me when X stop comes). Conductors are helpful.</li>
+            <li><strong>Ring bell:</strong> Red button/rope toward exit area. Ring it when approaching your stop. Driver will stop.</li>
+            <li><strong>Get down:</strong> Exit when bus stops. Be careful of vehicles zooming from sides on busy roads.</li>
+        </ul>
+
+        <div class="warning-box">
+            <strong>⚠️ First-Timer Warning:</strong> You WILL miss your stop the first couple times. It's normal. When you realize, don't panic. Get down at next stop. Ask someone where it is. Walk back. No big deal.
+        </div>
+    </div>
+
+    <!-- SECTION 4: PROS VS CONS -->
+    <div class="section-block">
+        <h2 class="section-title">✅ Honest Pros & Cons</h2>
+
+        <div class="pros-cons">
+            <div class="pros">
+                <h4>✅ PROS</h4>
+                <ul>
+                    <li>Super cheap (₹5-20)</li>
+                    <li>Everywhere—covers all areas</li>
+                    <li>No negotiation needed</li>
+                    <li>Connect to remote areas metro can't reach</li>
+                    <li>Adventure! See real Delhi</li>
+                    <li>Meet locals (good practice for Hindi)</li>
+                </ul>
+            </div>
+            <div class="cons">
+                <h4>❌ CONS</h4>
+                <ul>
+                    <li>SUPER crowded (peak hours unbearable)</li>
+                    <li>Unpredictable timing (5-25 min late common)</li>
+                    <li>Routes confusing for newbies</li>
+                    <li>Sometimes dirty (varies by route)</li>
+                    <li>Long rides (could be 45 min for 10km)</li>
+                    <li>Pickpocketing risk in crowded buses</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="buddy-tip">
+            <strong>🎯 Verdict:</strong> Buses are worth it for 1-5 km trips & when going to areas metro doesn't reach. Beyond that, spend extra on metro or auto. Your sanity is worth ₹50.
+        </div>
+    </div>
+
+    <!-- SECTION 5: PEAK HOURS -->
+    <div class="section-block">
+        <h2 class="section-title">⏰ Peak Hours: When NOT to Bus</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Time</th>
+                    <th>Status</th>
+                    <th>Crowding Level</th>
+                    <th>Recommendation</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>6:00-7:30 AM</strong></td>
+                    <td>Morning starts, offices opening</td>
+                    <td>Medium</td>
+                    <td>Okay, manageable</td>
+                </tr>
+                <tr>
+                    <td><strong>7:30-9:30 AM</strong></td>
+                    <td>🚨 PEAK MORNING</td>
+                    <td>PACKED</td>
+                    <td>❌ Avoid unless necessary</td>
+                </tr>
+                <tr>
+                    <td><strong>10:00 AM - 3:00 PM</strong></td>
+                    <td>Afternoon sweet spot</td>
+                    <td>Light to Medium</td>
+                    <td>✅ Best time to bus</td>
+                </tr>
+                <tr>
+                    <td><strong>3:00-5:30 PM</strong></td>
+                    <td>College/school crowd exits</td>
+                    <td>Medium-High</td>
+                    <td>Okay, doable</td>
+                </tr>
+                <tr>
+                    <td><strong>5:30-8:00 PM</strong></td>
+                    <td>🚨 PEAK EVENING</td>
+                    <td>PACKED CHAOS</td>
+                    <td>❌ Avoid unless necessary</td>
+                </tr>
+                <tr>
+                    <td><strong>8:00 PM - 11:00 PM</strong></td>
+                    <td>Night, party folks, reduced crowd</td>
+                    <td>Light</td>
+                    <td>✅ Good, safe</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="buddy-tip">
+            <strong>💡 Strategy:</strong> Commute during 10am-3pm window. Flexible schedule = maximum comfort. Non-negotiable for office jobs though—then adjust and pack tissues for crying on crowded buses. (Kidding. Kinda.)
+        </div>
+    </div>
+
+    <!-- SECTION 6: SAFETY TIPS -->
+    <div class="section-block">
+        <h2 class="section-title">🛡️ Safety: The Real Talk</h2>
+
+        <h3 style="color: #2980b9; margin: 20px 0;">For Women</h3>
+        <ul class="step-list">
+            <li><strong>Reserved seats:</strong> Buses have seats marked "ladies only" (usually first 2-3 rows). Sit there. All female passengers do.</li>
+            <li><strong>Stand near conductor/driver:</strong> If standing, position near driver area. Safer than back of bus.</li>
+            <li><strong>Avoid peak hours alone:</strong> 7:30-9:30am & 5:30-8pm can get touchy-feely in crowded buses. Travel with someone or avoid.</li>
+            <li><strong>Headphones down:</strong> Keep one ear free. Situational awareness matters.</li>
+            <li><strong>Exit decisively:</strong> When getting down, don't hesitate. Get down, step away from bus. Don't linger near bus.</li>
+        </ul>
+
+        <h3 style="color: #2980b9; margin: 20px 0;">For Everyone</h3>
+        <ul class="step-list">
+            <li><strong>Pickpockets ARE real:</strong> Peak hour buses = pickpocketing heaven. Phone in front pocket. Wallet in bag/inner pocket. Crossbody bag across chest.</li>
+            <li><strong>Watch luggage:</strong> If traveling with backpack, wear it on front in crowded buses. Sounds weird, but locals do it.</li>
+            <li><strong>Don't expose valuables:</strong> Expensive phone, watch, chain—keep hidden. Why invite trouble?</li>
+            <li><strong>Stay alert:</strong> Don't zone out completely. Thieves target sleeping/distracted people.</li>
+            <li><strong>Trust your gut:</strong> If someone's behavior is off, change position or get down at next stop.</li>
+        </ul>
+    </div>
+
+    <!-- SECTION 7: CONDUCTOR HACKS -->
+    <div class="section-block">
+        <h2 class="section-title">🎌 Conductor Talk: How to Communicate</h2>
+
+        <p style="color: #666; margin-bottom: 20px; line-height: 1.8;">
+            Conductors are helpers if you're polite. They help newbies. Learn these Hindi phrases:
+        </p>
+
+        <ul class="step-list">
+            <li><strong>"X station tak"</strong> = Till X station. (Tell conductor = they'll call you when it comes)</li>
+            <li><strong>"Kitna door hai?"</strong> = How far is it? (Ask if unsure about travel time)</li>
+            <li><strong>"Agle stop pe bulana"</strong> = Call me at the next stop. (Useful if you're scared of missing it)</li>
+            <li><strong>"Thank you" / "Shukriya"</strong> = Builds goodwill. Conductors love politeness. They'll help more readily.</li>
+            <li><strong>"Bhaiya, change de sakte ho?"</strong> = Brother, do you have change? (Asking conductor if they can break a 500 note)</li>
+        </ul>
+
+        <div class="buddy-tip">
+            <strong>💡 Pro Move:</strong> Be polite to conductor on first ride. Next time you see them, they'll remember. They become gatekeepers of Delhi knowledge. Some best friendships start on buses!
+        </div>
+    </div>
+
+    <!-- SECTION 8: BUS TYPES -->
+    <div class="section-block">
+        <h2 class="section-title">🚌 Bus Types: Knowing What You're In</h2>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h4>Standard DTC</h4>
+                <p>Old buses. AC sometimes works. Standing room. Crowded. But reliable. Most common.</p>
+            </div>
+            <div class="info-card">
+                <h4>E-Buses (AC)</h4>
+                <p>Modern. Fully AC. Comfortable seating. Cleaner. ₹5-10 more expensive. Worth it for long rides.</p>
+            </div>
+            <div class="info-card">
+                <h4>Premium Buses</h4>
+                <p>A/C, comfortable, fewer stops. ₹25-40 per ride. Private operators. Grab if you want comfort.</p>
+            </div>
+            <div class="info-card">
+                <h4>Night Buses</h4>
+                <p>Run after 11pm when metro closes. Less crowded. ₹10-20. Lifesaver for night owls.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 9: FINAL RULES -->
+    <div class="section-block">
+        <h2 class="section-title">📋 Bus Manners (Written & Unwritten Rules)</h2>
+
+        <ul class="step-list">
+            <li><strong>No eating:</strong> Technically allowed, but don't. Spill on someone = you're in trouble. Water is fine.</li>
+            <li><strong>Don't block exit:</strong> Always keep exit area clear. People need to get down. Don't stand right at the door.</li>
+            <li><strong>No calling:</strong> Phone calls on buses? Rude. Text. Don't hold up conversations loud. People hate it.</li>
+            <li><strong>Give seat to elderly/pregnant/sick:</strong> It's unspoken code. Locals will give strong looks if you don't. Just do it.</li>
+            <li><strong>Don't spill on people:</strong> AC buses sometimes drip water. Avoid standing under vents (water drips). Position yourself.</li>
+            <li><strong>Keep legs to yourself:</strong> Crowded buses—you're touching people unavoidably. Be polite. Don't spread yourself. Adjust position.</li>
+        </ul>
+    </div>
+
+    <!-- FINAL CTA -->
+    <div style="background: linear-gradient(135deg, #2980b9 0%, #1a5276 100%); color: white; padding: 50px 40px; border-radius: 12px; text-align: center; margin-top: 60px; margin-bottom: 40px;">
+        <h2 style="color: white; margin-bottom: 15px;">Ready for the Bus Experience?</h2>
+        <p>It's chaotic. It's crowded. It's real Delhi. Embrace it. First ride feels daunting. By trip #5, you'll navigate like a pro.</p>
+        <a href="/commute" style="display: inline-block; background: white; color: #2980b9; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; margin-top: 15px;">← Back to Commute Hub</a>
+    </div>
+
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>
+
+
+
+
+

@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Auto-Rickshaw & Cab Guide - When, How, and Safety Tips | Delhi City Guide</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .autos-hero {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 60px 40px;
+        }
+
+        .autos-hero h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .autos-hero .tagline {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .section-block {
+            background: white;
+            border-radius: 12px;
+            padding: 35px;
+            margin: 40px 0;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #e74c3c;
+        }
+
+        .section-title {
+            font-size: 1.6em;
+            color: #2c3e50;
+            margin: 0 0 20px 0;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 12px;
+        }
+
+        .buddy-tip {
+            background: #fef5e7;
+            border-left: 4px solid #e74c3c;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            color: #2c3e50;
+            line-height: 1.7;
+        }
+
+        .buddy-tip strong {
+            color: #e74c3c;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .comparison-item {
+            padding: 20px;
+            border-radius: 8px;
+            background: #f8f9fa;
+        }
+
+        .comparison-item h4 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+
+        .comparison-item ul {
+            margin: 10px 0;
+            padding-left: 25px;
+            color: #666;
+        }
+
+        .comparison-item li {
+            margin-bottom: 8px;
+        }
+
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        .step-list li {
+            padding: 15px 20px;
+            background: #f8f9fa;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #d4af37;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .step-list li strong {
+            color: #e74c3c;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .info-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-top: 3px solid #e74c3c;
+        }
+
+        .info-card h4 {
+            color: #e74c3c;
+            margin: 0 0 10px 0;
+        }
+
+        .info-card p {
+            color: #666;
+            margin: 0;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .fare-reference {
+            background: #ecf0f1;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #e74c3c;
+        }
+
+        .fare-reference h4 {
+            color: #e74c3c;
+            margin-top: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin: 20px 0;
+        }
+
+        th {
+            background: #e74c3c;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            color: #666;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .warning-box {
+            background: #fdeaea;
+            border-left: 4px solid #c0392b;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            color: #2c3e50;
+        }
+
+        .warning-box strong {
+            color: #c0392b;
+        }
+
+        @media (max-width: 768px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .autos-hero {
+                padding: 40px 20px;
+            }
+
+            .autos-hero h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<!-- HERO -->
+<div class="autos-hero">
+    <h1>🛵 Autos & Cabs: The Honest Guide</h1>
+    <div class="tagline">When to use them, how to negotiate, safety tips, and actual average costs</div>
+</div>
+
+<div class="container">
+
+    <!-- INTRO -->
+    <div class="buddy-tip">
+        <strong>🤝 City Buddy Moment:</strong> Autos (auto-rickshaws) are the soul of Delhi commute. They're chaotic, sometimes sketchy, but also the quickest way to move when metro doesn't go there. This guide tells you real tips: when to negotiate, when to use apps, safety for women, and what "fair price" actually means.
+    </div>
+
+    
+    <!-- AUTO QUICK TIPS (DATA-DRIVEN) -->
+    <div class="section-block" th:if="${autoTips != null}">
+        <h2 class="section-title">Quick Auto Tips</h2>
+        <div class="info-grid">
+            <div class="info-card" th:each="tip : ${autoTips}">
+                <h4 th:text="${tip.title}"></h4>
+                <ul>
+                    <li th:each="b : ${tip.bullets}" th:text="${b}"></li>
+                </ul>
+                <p th:if="${tip.note}" th:text="${tip.note}"></p>
+            </div>
+        </div>
+    </div><!-- SECTION 1: AUTO VS CAB -->
+    <div class="section-block">
+        <h2 class="section-title">🛵 Auto-Rickshaw vs Uber/Ola: Which to Use?</h2>
+
+        <div class="comparison-grid">
+            <div class="comparison-item">
+                <h4>🛵 Auto-Rickshaw (Yellow & Green)</h4>
+                <ul>
+                    <li><strong>Cost:</strong> ₹50-150 per ride (cheap)</li>
+                    <li><strong>When:</strong> Short hops, local travel, no destination far away</li>
+                    <li><strong>Pros:</strong> Super cheap, no app needed, seat guaranteed</li>
+                    <li><strong>Cons:</strong> Sometimes drivers refuse, need to negotiate, AC often off</li>
+                    <li><strong>Best for:</strong> Budget-conscious, locals, when metro stops</li>
+                </ul>
+            </div>
+            <div class="comparison-item">
+                <h4>🚗 Uber/Ola (App-based)</h4>
+                <ul>
+                    <li><strong>Cost:</strong> ₹100-300+ per ride (expensive)</li>
+                    <li><strong>When:</strong> Late night, luggage, fancy dates, airport</li>
+                    <li><strong>Pros:</strong> GPS safe, fixed price, AC, clean car, driver rated</li>
+                    <li><strong>Cons:</strong> Pricey, surge pricing in rush hours (costs 2-3x)</li>
+                    <li><strong>Best for:</strong> Safety, comfort, when you're loaded</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="buddy-tip">
+            <strong>💡 Newbie Rule:</strong> Use Uber/Ola for first few rides to understand Delhi geography. Then switch to autos to save money. After 2 weeks, you'll be negotiating with auto drivers like a local.
+        </div>
+    </div>
+
+    <!-- SECTION 2: AUTO NEGOTIATION -->
+    <div class="section-block">
+        <h2 class="section-title">💰 How to Negotiate Auto Fare (And Not Get Scammed)</h2>
+
+        <h3 style="color: #e74c3c; margin: 20px 0;">Why Do Autos Refuse Price?</h3>
+        <p style="color: #666; line-height: 1.8;">
+            Delhi autos follow a meter, BUT drivers often refuse meters and negotiate. Why? Meter is outdated (hasn't increased in years). Drivers think they'll get less. Some argue it's "toll tax," "traffic," etc. It's normal. Don't take it personally. Just negotiate or find another auto.
+        </p>
+
+        <h3 style="color: #e74c3c; margin: 20px 0;">Step-by-Step Negotiation</h3>
+        <ul class="step-list">
+            <li><strong>Ask first:</strong> Point at destination. Ask "Kitne ka hai?" (How much?)</li>
+            <li><strong>He quotes high:</strong> Almost always. Counter-offer 60% of what he says. Negotiate like haggling at market.</li>
+            <li><strong>Settle in middle:</strong> You'll meet somewhere between your offer and his. That's fair.</li>
+            <li><strong>If he refuses:</strong> Walk away. Another auto in 30 seconds. POWER IS IN YOUR HANDS, NOT HIS.</li>
+            <li><strong>Meter is your friend:</strong> If he agrees to meter, insist on meter. It's actually fair most times (unless long distance).</li>
+        </ul>
+
+        <div class="fare-reference">
+            <h4>💸 Rough Auto Fare Guide (2024)</h4>
+            <p>These are negotiated prices (NOT meter). Use as starting point:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Distance</th>
+                        <th>Approx Fare (Fair)</th>
+                        <th>Example Route</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1-2 km</strong></td>
+                        <td>₹50-70</td>
+                        <td>Metro Station to nearby locality</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2-5 km</strong></td>
+                        <td>₹80-120</td>
+                        <td>Central Delhi to South Delhi</td>
+                    </tr>
+                    <tr>
+                        <td><strong>5-10 km</strong></td>
+                        <td>₹120-180</td>
+                        <td>Delhi to Gurgaon/Noida border</td>
+                    </tr>
+                    <tr>
+                        <td><strong>10+ km</strong></td>
+                        <td>₹200-300+</td>
+                        <td>Long distances. Use Uber instead.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="buddy-tip">
+            <strong>🎯 Pro Tip:</strong> If he quotes ₹150 for a 2km ride, counter-offer ₹60. He'll come down to ₹90-100. Better yet, say "₹70 or I'm taking another auto." Works 70% of the time.
+        </div>
+
+        <div class="warning-box">
+            <strong>⚠️ Warning:</strong> Some drivers take you the long way to hike the price. After 1 week in Delhi, you'll know your routes. Don't stand for it. Speak up: "This isn't the route. I know Delhi."
+        </div>
+    </div>
+
+    <!-- SECTION 3: SAFETY FOR WOMEN -->
+    <div class="section-block">
+        <h2 class="section-title">🛡️ Women Safety: Auto Tips</h2>
+
+        <h3 style="color: #e74c3c; margin: 20px 0;">Real Talk</h3>
+        <p style="color: #666; line-height: 1.8;">
+            <strong>Are autos safe for women?</strong> Yes, mostly. But use smart judgment. Locals (women) use autos alone daily. So can you, but during reasonable hours, with awareness.
+        </p>
+
+        <ul class="step-list">
+            <li><strong>Daytime > Night:</strong> Use autos freely during day. Late night (after 10pm), prefer Uber/Ola or travel with someone.</li>
+            <li><strong>Busy stands > Lonely roads:</strong> Board autos from busy metro exits or market areas. Avoid hailing from empty streets.</li>
+            <li><strong>Share your location:</strong> Tell a friend where you're going. Pin location on Google Maps. Takes 10 seconds.</li>
+            <li><strong>Trust your gut:</strong> If driver's behavior is creepy, ask him to let you down at next main road. Pay and leave. Better safe than sorry.</li>
+            <li><strong>Keep phone charged:</strong> Always. Easy way to call for help.</li>
+            <li><strong>Window & door:</strong> Keep window open (fresh air anyway). Don't lock doors (in case you need to jump out). Sounds paranoid, but it's Delhi wisdom.</li>
+            <li><strong>Fake calls trick:</strong> If unsure, call a friend while riding. Presence of call activity sometimes deters weird behavior.</li>
+        </ul>
+
+        <div class="buddy-tip">
+            <strong>💡 Statistically:</strong> Millions of women use autos daily in Delhi. The chaotic system is also protective (eyes everywhere, police patrolling). Use presence of crowds to your advantage.
+        </div>
+    </div>
+
+    <!-- SECTION 4: PRO TIPS -->
+    <div class="section-block">
+        <h2 class="section-title">🎯 Pro Tips (Insider Hacks)</h2>
+
+        <ul class="step-list">
+            <li><strong>Helmet rule:</strong> Drivers supposed to give helmets to pillion riders. Locals often refuse. Take helmet offered. It's a safety backup.</li>
+            <li><strong>Timing matters:</strong> Outside peak hours (10am-1pm), fares are more negotiable. Drivers are desperate for rides.</li>
+            <li><strong>Walk to main road:</strong> If auto is far from destination, walk to a main road with more autos. You'll get better negotiation there.</li>
+            <li><strong>Learn route names:</strong> Instead of saying "That cafe near the park," use street names or landmarks drivers know. "CP" = Connaught Place. "CP to Rajiv Chowk" = driver knows exactly where.</li>
+            <li><strong>Speak confident Hindi:</strong> Even if you don't speak fluent Hindi, saying "Namaste, CP chalenge?" (Let's go to CP?) & "Shukriya" (Thank you) wins drivers over. They're more helpful post that.</li>
+            <li><strong>Have exact change:</strong> If fare is ₹87, have ₹100 bill, not ₹500. Drivers sometimes claim change shortage. Avoid drama.</li>
+            <li><strong>Don't say you're new:</strong> "Where's that place?" = Driver will take you the long way. Navigate yourself or pretend you know.</li>
+        </ul>
+    </div>
+
+    <!-- SECTION 5: UBER/OLA -->
+    <div class="section-block">
+        <h2 class="section-title">🚗 Uber/Ola: When & How to Use</h2>
+
+        <h3 style="color: #e74c3c; margin: 20px 0;">Setting Up</h3>
+        <ul class="step-list">
+            <li><strong>Download:</strong> Uber or Ola app (or both). Both are equally popular in Delhi.</li>
+            <li><strong>Register:</strong> Phone number + payment method (Google Pay, credit card, etc.)</li>
+            <li><strong>First ride often has ₹100-150 discount.</strong> Use referral codes from friends for more discounts.</li>
+        </ul>
+
+        <h3 style="color: #e74c3c; margin: 20px 0;">How It Works</h3>
+        <ol style="color: #666; line-height: 1.8; padding-left: 25px;">
+            <li>Open app. Set pickup & destination. App shows fare upfront.</li>
+            <li>Confirm ride. Driver arrives in 2-5 minutes.</li>
+            <li>Driver GPS brings you directly to destination. No negotiation.</li>
+            <li>Payment automatic from registered card. No cash needed.</li>
+            <li>Rate driver (important—helps the system).</li>
+        </ol>
+
+        <div class="comparison-grid">
+            <div class="comparison-item">
+                <h4>Pros of Uber/Ola</h4>
+                <ul>
+                    <li>✅ Fixed price. No surprises.</li>
+                    <li>✅ Safe for women. Driver rated.</li>
+                    <li>✅ GPS tracking. Share with friends.</li>
+                    <li>✅ AC & clean car guaranteed.</li>
+                    <li>✅ No negotiation needed.</li>
+                </ul>
+            </div>
+            <div class="comparison-item">
+                <h4>Cons of Uber/Ola</h4>
+                <ul>
+                    <li>❌ Expensive (₹100-300 per ride).</li>
+                    <li>❌ Surge pricing (2-3x in rush hours).</li>
+                    <li>❌ Driver sometimes cancels.</li>
+                    <li>❌ Internet needed (uses data).</li>
+                    <li>❌ May not find ride in remote areas.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="buddy-tip">
+            <strong>💰 Cost Hack:</strong> Use Uber Pool/Ola Share to cut costs by 30-50%. You share car with 1-2 others. Takes longer, but way cheaper.
+        </div>
+
+        <div class="buddy-tip">
+            <strong>⚠️ Surge Pricing Alert:</strong> During 7:30-9:30am & 5:30-9:30pm, prices SKYROCKET. An auto is ₹80, Uber becomes ₹250. Plan accordingly. Leave early or wait out the rush.
+        </div>
+    </div>
+
+    <!-- SECTION 6: COMMON AUTO EXPERIENCE -->
+    <div class="section-block">
+        <h2 class="section-title">🎭 Delhi Auto: The Cultural Experience</h2>
+
+        <p style="color: #666; margin-bottom: 20px; line-height: 1.8;">
+            <strong>Prepare for:</strong> Loud Hindi music from old Bollywood songs. Driver honking at everyone. Swerving through traffic like it's a dance. No logic to traffic rules. Constant negotiation with other drivers for lane priority. This is NOT a calm commute. It's chaotic. It's real Delhi. You'll kind of love it after week 1.
+        </p>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h4>🎵 The Vibe</h4>
+                <p>Loud music. Arguments with other drivers. Honking. Phone calls. Paan chewing. It's sensory overload for first-timers. Perfectly normal for Delhi.</p>
+            </div>
+            <div class="info-card">
+                <h4>🤐 The Silence</h4>
+                <p>If driver is quiet, he's either tired or wants you to give directions. Don't mind it. Awkward silence is normal.</p>
+            </div>
+            <div class="info-card">
+                <h4>💬 The Conversation</h4>
+                <p>Some drivers chat about life, family, Delhi politics. Engage if you want. Polite conversation often gets you better treatment.</p>
+            </div>
+            <div class="info-card">
+                <h4>🚦 The Traffic</h4>
+                <p>Autos don't follow lanes. They zigzag. Seem unsafe. But accidents are rare (traffic is slow). Get used to it.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 7: WHEN TO USE WHAT -->
+    <div class="section-block">
+        <h2 class="section-title">🤔 Decision Tree: When to Use What</h2>
+
+        <div style="background: #ecf0f1; padding: 25px; border-radius: 8px; margin: 20px 0;">
+            <p style="color: #2c3e50; margin-bottom: 15px;"><strong>🚆 Use METRO if:</strong></p>
+            <ul style="color: #666; margin: 0 0 20px 0; padding-left: 25px;">
+                <li>Station exists on your route</li>
+                <li>Distance is 5+ km</li>
+                <li>You're not in a hurry (reliable but takes time)</li>
+                <li>Budget is priority</li>
+            </ul>
+
+            <p style="color: #2c3e50; margin-bottom: 15px;"><strong>🛵 Use AUTO if:</strong></p>
+            <ul style="color: #666; margin: 0 0 20px 0; padding-left: 25px;">
+                <li>Metro doesn't go there</li>
+                <li>Distance is 1-5 km</li>
+                <li>You're comfortable negotiating</li>
+                <li>Daytime & not carrying luggage</li>
+            </ul>
+
+            <p style="color: #2c3e50; margin-bottom: 15px;"><strong>🚗 Use UBER/OLA if:</strong></p>
+            <ul style="color: #666; margin: 0 0 0 0; padding-left: 25px;">
+                <li>Late night (after 10pm)</li>
+                <li>First time in an area (safety)</li>
+                <li>Carrying luggage/parcels</li>
+                <li>With a girl/date/client (professional appearance)</li>
+                <li>You're loaded & time > money</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- SECTION 8: FINAL TIPS -->
+    <div class="section-block">
+        <h2 class="section-title">🎯 Final Pro Tips (Locals Know This)</h2>
+
+        <ul class="step-list">
+            <li><strong>Auto stands near metro:</strong> Every major metro exit has auto stands. Drivers there are professional. Better negotiation there than random street autos.</li>
+            <li><strong>Tourist traps:</strong> Avoid autos near Monument, India Gate, or tourist sites. They overcharge massively. Use Uber there.</li>
+            <li><strong>Early morning autos:</strong> 5-7am, auto drivers want rides. They negotiate better. Best fares of the day.</li>
+            <li><strong>CNG vs LPG:</strong> All autos are CNG now (natural gas). Cheaper and cleaner. No preference needed from your side.</li>
+            <li><strong>Number plate memory:</strong> If auto is rude or misbehaves, note the number plate. Report via Uber/app. Locals do this regularly.</li>
+        </ul>
+    </div>
+
+    <!-- FINAL CTA -->
+    <div style="background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); color: white; padding: 50px 40px; border-radius: 12px; text-align: center; margin-top: 60px; margin-bottom: 40px;">
+        <h2 style="color: white; margin-bottom: 15px;">Ready to Hail Your First Auto?</h2>
+        <p>Practice negotiating. Remember the landmarks. Get comfortable with chaos. You'll be a pro by Day 7.</p>
+        <a href="/commute" style="display: inline-block; background: white; color: #e74c3c; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; margin-top: 15px;">← Back to Commute Hub</a>
+    </div>
+
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>
+
+
+

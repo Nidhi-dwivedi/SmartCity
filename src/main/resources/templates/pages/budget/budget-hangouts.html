@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Free Hangouts | SmartCity Delhi</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<div class="container">
+    <h1>Free Hangout Spots</h1>
+    <p class="subtitle">Parks, markets, and low-cost places where you can just exist without spending much.</p>
+
+    <div class="card-grid" th:if="${hangouts != null && hangouts.size() > 0}">
+        <div class="card" th:each="spot : ${hangouts}">
+            <div class="card-body">
+                <h4 th:text="${spot.name}"></h4>
+                <p th:text="${#strings.abbreviate(spot.description, 110)}"></p>
+                <div class="card-region" th:text="${spot.zone.name}"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="empty-state" th:if="${hangouts == null || hangouts.isEmpty()}">
+        <h3>No hangouts listed yet</h3>
+        <p>We are curating safe, free spots across the city.</p>
+    </div>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>
+

@@ -1,0 +1,505 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${zone.zoneName} + ' | Delhi City Guide'"></title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body th:class="'zone-theme ' + ${#strings.toLowerCase(zone.zoneName).replace(' ', '-')}">
+
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<div class="container">
+
+    <!-- BREADCRUMB NAVIGATION -->
+    <div class="breadcrumb">
+        <a href="/delhi">Delhi</a>
+        <span class="breadcrumb-separator">/</span>
+        <span th:text="${zone.zoneName}"></span>
+    </div>
+
+    <!-- ZONE HEADER WITH STORYTELLING -->
+    <div class="zone-header">
+        <h1 th:text="${zone.zoneName}"></h1>
+        <div class="zone-vibe" th:text="${zone.vibe}"></div>
+        <div class="zone-type-badge" th:if="${zone.zoneType != null}"
+             th:text="${zone.zoneType == 'NCR_COMMUTER' ? 'NCR • Commuter Belt' : 'Delhi • Core Zone'}"></div>
+        <div class="zone-highlights">
+            <span class="highlight-badge" th:each="highlight : ${zone.highlights}" th:text="${highlight}"></span>
+        </div>
+    </div>
+
+    <!-- ZONE HERO IMAGE -->
+    <div class="zone-hero" th:if="${zone.galleryImages != null && !zone.galleryImages.isEmpty()}">
+        <img th:src="${zone.galleryImages[0]}" th:alt="${zone.zoneName}">
+    </div>
+    <div class="zone-hero" th:if="${zone.galleryImages == null || zone.galleryImages.isEmpty()}">
+        <img th:src="@{/images/zones/placeholder.jpeg}" th:alt="${zone.zoneName}">
+    </div>
+
+    <!-- ZONE IMAGE CAROUSEL -->
+    <div class="zone-carousel" id="zoneCarousel" th:if="${zone.galleryImages != null && !zone.galleryImages.isEmpty()}">
+        <div class="zone-carousel-track">
+            <div class="zone-carousel-slide" th:each="img : ${zone.galleryImages}">
+                <img th:src="${img}" th:alt="${zone.zoneName}">
+            </div>
+        </div>
+        <button class="zone-carousel-btn prev" type="button">‹</button>
+        <button class="zone-carousel-btn next" type="button">›</button>
+        <div class="zone-carousel-nav">
+            <button class="zone-carousel-dot" th:each="img,iter : ${zone.galleryImages}" th:classappend="${iter.index == 0} ? ' active'" type="button"></button>
+        </div>
+    </div>
+
+    <!-- ZONE INTRO -->
+    <div class="zone-why-visit">
+        <h3>Why People Pick This Zone</h3>
+        <p th:text="${zone.whyVisit != null ? zone.whyVisit : zone.zoneDescription}"></p>
+    </div>
+
+    <!-- QUICK SNAPSHOT -->
+    <div class="zone-snapshot" style="margin-top: 35px;">
+        <h3>Quick Snapshot</h3>
+        <div class="zone-snapshot-grid">
+            <div class="snapshot-card">
+                <h4>Best For</h4>
+                <p th:text="${zone.bestFor != null ? zone.bestFor : 'Newcomers exploring options'}"></p>
+            </div>
+            <div class="snapshot-card">
+                <h4>Commute Reality</h4>
+                <p th:text="${zone.commuteReality != null ? zone.commuteReality : 'Metro + autos are common. Plan for peak-hour delays.'}"></p>
+            </div>
+            <div class="snapshot-card">
+                <h4>Budget Notes</h4>
+                <p th:text="${zone.affordabilityNotes != null ? zone.affordabilityNotes : 'Mix of mid-range and budget pockets.'}"></p>
+            </div>
+            <div class="snapshot-card" th:if="${zone.topAttractions != null && !zone.topAttractions.isEmpty()}">
+                <h4>Famous Spots</h4>
+                <ul class="snapshot-list">
+                    <li th:each="spot : ${zone.topAttractions}" th:text="${spot.name}"></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ZONE PERSONALITY -->
+    <div class="zone-personality">
+        <h3>Zone Personality</h3>
+        <div class="zone-personality-grid">
+            <div class="personality-card">
+                <h4>Tagline</h4>
+                <p th:text="${zone.tagline != null ? zone.tagline : 'A Delhi zone with its own rhythm.'}"></p>
+            </div>
+            <div class="personality-card">
+                <h4>Daily Life</h4>
+                <p th:text="${zone.zoneDescription != null ? zone.zoneDescription : 'Everyday life insights coming soon.'}"></p>
+            </div>
+            <div class="personality-card">
+                <h4>First-time Tip</h4>
+                <p>Start with one main market + one metro line. It keeps the week easy.</p>
+            </div>
+            <div class="personality-card">
+                <h4>Local Reality</h4>
+                <p>Weekends are lively. Early mornings are calmer and best for exploring.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar" style="margin-top: 50px;">
+        <button type="button" class="filter-toggle active" onclick="filterAndScroll('all', null, event)">All Places</button>
+        <button type="button" class="filter-toggle" onclick="filterAndScroll('hotels', 'hotelsSection', event)">Hotels</button>
+        <button type="button" class="filter-toggle" onclick="filterAndScroll('cafes', 'cafesSection', event)">Cafes</button>
+        <button type="button" class="filter-toggle" onclick="filterAndScroll('attractions', 'attractionsSection', event)">Attractions</button>
+    </div>
+    <div class="section-tabs">
+        <button type="button" class="tab-btn" onclick="jumpToSection('hotelsSection')">Stay</button>
+        <button type="button" class="tab-btn" onclick="jumpToSection('cafesSection')">Eat</button>
+        <button type="button" class="tab-btn" onclick="jumpToSection('attractionsSection')">Explore</button>
+    </div>
+
+    <!-- MUST VISIT -->
+    <div class="place-section" th:if="${zone.topAttractions != null && !zone.topAttractions.isEmpty()}">
+        <h3>Must-Visit Spots</h3>
+        <p class="subtitle">Start here if it’s your first weekend in this zone.</p>
+        <div class="card-grid">
+            <div class="card" th:each="spot : ${zone.topAttractions}">
+                <div class="card-image">
+                    <img th:src="@{'/images/zones/placeholder.jpeg'}" th:alt="${spot.name}">
+                    <button class="card-wishlist" onclick="toggleWishlist(event)">&#9825;</button>
+                </div>
+                <div class="card-body">
+                    <h4 th:text="${spot.name}"></h4>
+                    <div class="card-rating">
+                        <span>&#9733;</span>
+                        <span th:text="${#numbers.formatDecimal(spot.rating, 1, 1)}"></span>
+                    </div>
+                    <p th:text="${#strings.abbreviate(spot.description, 90)}"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOP PICKS HORIZONTAL SCROLL -->
+    <div class="place-section" id="topPicksSection" th:if="${zone.topHotels != null && zone.topHotels.size() > 0 || zone.topCafes != null && zone.topCafes.size() > 0 || zone.topAttractions != null && zone.topAttractions.size() > 0}">
+        <h3 style="display: flex; align-items: center; gap: 10px;">&#11088; Top Picks in <span th:text="${zone.zoneName}"></span></h3>
+        <p style="color: #666; font-size: 14px;">Best-rated experiences you shouldn't miss</p>
+        
+        <div class="section-scroll">
+            <!-- TOP HOTELS -->
+            <div class="card" th:each="hotel : ${zone.topHotels}">
+                <div class="card-image">
+                    <img th:src="@{'/images/zones/placeholder.jpeg'}" alt="Hotel Image">
+                    <div class="card-badge" th:text="${hotel.priceRange}"></div>
+                    <div class="card-price" th:classappend="'price-' + ${hotel.priceRange.toLowerCase()}"></div>
+                    <button class="card-wishlist" onclick="toggleWishlist(event)">&#9825;</button>
+                </div>
+                <div class="card-body">
+                    <h4 th:text="${hotel.name}"></h4>
+                    <div class="card-rating">
+                        <span>&#9733;</span>
+                        <span th:text="${#numbers.formatDecimal(hotel.rating, 1, 1)}"></span>
+                    </div>
+                    <p th:text="${#strings.abbreviate(hotel.description, 80)}"></p>
+                    <div class="card-region" th:text="${hotel.zone}"></div>
+                </div>
+            </div>
+
+            <!-- TOP CAFES -->
+            <div class="card" th:each="cafe : ${zone.topCafes}">
+                <div class="card-image">
+                    <img th:src="@{'/images/zones/placeholder.jpeg'}" alt="Cafe Image">
+                    <div class="card-badge" th:text="${cafe.priceRange}"></div>
+                    <button class="card-wishlist" onclick="toggleWishlist(event)">&#9825;</button>
+                </div>
+                <div class="card-body">
+                    <h4 th:text="${cafe.name}"></h4>
+                    <div class="card-rating">
+                        <span>&#9733;</span>
+                        <span th:text="${#numbers.formatDecimal(cafe.rating, 1, 1)}"></span>
+                    </div>
+                    <p th:text="${#strings.abbreviate(cafe.description, 80)}"></p>
+                    <div class="card-region" th:text="${cafe.zone}"></div>
+                </div>
+            </div>
+
+            <!-- TOP ATTRACTIONS -->
+            <div class="card" th:each="attr : ${zone.topAttractions}">
+                <div class="card-image">
+                    <img th:src="@{'/images/zones/placeholder.jpeg'}" alt="Attraction Image">
+                    <button class="card-wishlist" onclick="toggleWishlist(event)">&#9825;</button>
+                </div>
+                <div class="card-body">
+                    <h4 th:text="${attr.name}"></h4>
+                    <div class="card-rating">
+                        <span>&#9733;</span>
+                        <span th:text="${#numbers.formatDecimal(attr.rating, 1, 1)}"></span>
+                    </div>
+                    <p th:text="${#strings.abbreviate(attr.description, 80)}"></p>
+                    <div class="card-region" th:text="${attr.zone}"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- COMMUTE & ACCESS -->
+    <div class="place-section">
+        <h3>Commute & Access</h3>
+        <p th:text="${zone.commuteReality != null ? zone.commuteReality : 'Metro + autos are common. Plan for peak-hour delays.'}"></p>
+        <div class="callout-note">
+            <strong>Local tip:</strong> Use metro + last-mile auto for predictable travel times.
+        </div>
+    </div>
+
+    <!-- INTERACTIVE MAP VIEW -->
+    <div class="place-section">
+        <h3>Map View</h3>
+        <p style="color: #666; font-size: 14px;">Tap markers to explore places in this zone</p>
+        <div id="map" style="height: 450px; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);"></div>
+    </div>
+
+    <script>
+        // FILTER FUNCTIONALITY
+        function filterAndScroll(type, sectionId, event) {
+            filterPlaces(type, event);
+            if (sectionId) {
+                jumpToSection(sectionId);
+            }
+        }
+
+        function filterPlaces(type, event) {
+            if (event) {
+                event.preventDefault();
+            }
+            // Update active button
+            document.querySelectorAll('.filter-toggle').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            if (event && event.target) {
+                event.target.classList.add('active');
+            }
+
+            // Show/hide sections (null-safe)
+            const hotelsSection = document.getElementById('hotelsSection');
+            const cafesSection = document.getElementById('cafesSection');
+            const attractionsSection = document.getElementById('attractionsSection');
+            const topPicksSection = document.getElementById('topPicksSection');
+
+            if (type === 'all') {
+                if (hotelsSection) hotelsSection.style.display = 'block';
+                if (cafesSection) cafesSection.style.display = 'block';
+                if (attractionsSection) attractionsSection.style.display = 'block';
+                if (topPicksSection) topPicksSection.style.display = 'block';
+            } else if (type === 'hotels') {
+                if (hotelsSection) hotelsSection.style.display = 'block';
+                if (cafesSection) cafesSection.style.display = 'none';
+                if (attractionsSection) attractionsSection.style.display = 'none';
+                if (topPicksSection) topPicksSection.style.display = 'none';
+            } else if (type === 'cafes') {
+                if (hotelsSection) hotelsSection.style.display = 'none';
+                if (cafesSection) cafesSection.style.display = 'block';
+                if (attractionsSection) attractionsSection.style.display = 'none';
+                if (topPicksSection) topPicksSection.style.display = 'none';
+            } else if (type === 'attractions') {
+                if (hotelsSection) hotelsSection.style.display = 'none';
+                if (cafesSection) cafesSection.style.display = 'none';
+                if (attractionsSection) attractionsSection.style.display = 'block';
+                if (topPicksSection) topPicksSection.style.display = 'none';
+            }
+        }
+
+        function jumpToSection(id) {
+            const section = document.getElementById(id);
+            if (!section) return;
+            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // WISHLIST FUNCTIONALITY (UI-only for now)
+        function toggleWishlist(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            const heart = event.currentTarget;
+            heart.textContent = heart.textContent === '\u2661' ? '\u2665' : '\u2661';
+            heart.style.color = heart.textContent === '\u2665' ? '#e74c3c' : 'inherit';
+        }
+    </script>
+
+    <script>
+        function initMap() {
+            // Set zone-specific center
+            let center;
+            let zoneLatitude = /*[[${zone.zoneId}]]*/ 28.6139;
+            let zoneLongitude = /*[[${zone.zoneId}]]*/ 77.2090;
+            
+            // Default to Delhi center, will be replaced with zone centers for better UX
+            center = { lat: 28.6139, lng: 77.2090 };
+            
+            const map = new google.maps.Map(document.getElementById("map"), {
+                zoom: 14,
+                center: center,
+                styles: [
+                    {
+                        featureType: "all",
+                        elementType: "labels.text.fill",
+                        stylers: [{color: "#2c3e50"}]
+                    }
+                ]
+            });
+
+            // Hotels
+            /*[# th:each="h : ${zone.mapMarkersHotels}"]*/
+            var hLat = /*[[${h.latitude}]]*/ 0;
+            var hLng = /*[[${h.longitude}]]*/ 0;
+            var hName = /*[[${h.name}]]*/ '';
+            if (hLat && hLng) {
+                var hotelMarker = new google.maps.Marker({
+                    position: { lat: hLat, lng: hLng },
+                    map: map,
+                    label: "H",
+                    title: hName,
+                    icon: {
+                        path: google.maps.SymbolPath.CIRCLE,
+                        scale: 8,
+                        fillColor: "#3498db",
+                        fillOpacity: 0.8,
+                        strokeColor: "#fff",
+                        strokeWeight: 2
+                    }
+                });
+                hotelMarker.addListener('click', function() {
+                    new google.maps.InfoWindow({
+                        content: '<div style="padding: 10px;"><strong>' + hName + '</strong></div>'
+                    }).open(map, hotelMarker);
+                });
+            }
+            /*[/]*/
+
+            // Cafes
+            /*[# th:each="c : ${zone.mapMarkersCafes}"]*/
+            var cLat = /*[[${c.latitude}]]*/ 0;
+            var cLng = /*[[${c.longitude}]]*/ 0;
+            var cName = /*[[${c.name}]]*/ '';
+            if (cLat && cLng) {
+                var cafeMarker = new google.maps.Marker({
+                    position: { lat: cLat, lng: cLng },
+                    map: map,
+                    label: "C",
+                    title: cName,
+                    icon: {
+                        path: google.maps.SymbolPath.CIRCLE,
+                        scale: 8,
+                        fillColor: "#e74c3c",
+                        fillOpacity: 0.8,
+                        strokeColor: "#fff",
+                        strokeWeight: 2
+                    }
+                });
+                cafeMarker.addListener('click', function() {
+                    new google.maps.InfoWindow({
+                        content: '<div style="padding: 10px;"><strong>' + cName + '</strong></div>'
+                    }).open(map, cafeMarker);
+                });
+            }
+            /*[/]*/
+
+            // Attractions
+            /*[# th:each="a : ${zone.mapMarkersAttractions}"]*/
+            var aLat = /*[[${a.latitude}]]*/ 0;
+            var aLng = /*[[${a.longitude}]]*/ 0;
+            var aName = /*[[${a.name}]]*/ '';
+            if (aLat && aLng) {
+                var attrMarker = new google.maps.Marker({
+                    position: { lat: aLat, lng: aLng },
+                    map: map,
+                    label: "A",
+                    title: aName,
+                    icon: {
+                        path: google.maps.SymbolPath.CIRCLE,
+                        scale: 8,
+                        fillColor: "#f39c12",
+                        fillOpacity: 0.8,
+                        strokeColor: "#fff",
+                        strokeWeight: 2
+                    }
+                });
+                attrMarker.addListener('click', function() {
+                    new google.maps.InfoWindow({
+                        content: '<div style="padding: 10px;"><strong>' + aName + '</strong></div>'
+                    }).open(map, attrMarker);
+                });
+            }
+            /*[/]*/
+        }
+    </script>
+
+    <script async
+            th:src="@{'https://maps.googleapis.com/maps/api/js?key=' + ${googleMapsApiKey} + '&callback=initMap'}">
+    </script>
+
+    <!-- PLACES LISTINGS -->
+    <h2 style="margin-top: 60px;">Stay, Eat, Explore</h2>
+
+    <!-- HOTELS -->
+    <div class="place-section" id="hotelsSection">
+        <h3>Stay Here</h3>
+        
+        <div class="card-grid" th:if="${zone.allHotels.size() > 0}">
+            <div class="card" th:each="hotel : ${zone.allHotels}">
+                <div class="card-image">
+                    <img th:src="@{'/images/zones/placeholder.jpeg'}" th:alt="${hotel.name}">
+                    <div class="card-badge" th:text="${hotel.priceRange}"></div>
+                    <button class="card-wishlist" onclick="toggleWishlist(event)">&#9825;</button>
+                </div>
+                <div class="card-body">
+                    <h4 th:text="${hotel.name}"></h4>
+                    <div class="card-rating">
+                        <span>&#9733;</span>
+                        <span th:text="${#numbers.formatDecimal(hotel.rating, 1, 1)}"></span>
+                    </div>
+                    <p th:text="${#strings.abbreviate(hotel.description, 90)}"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="empty-state" th:if="${zone.allHotels.isEmpty()}">
+            <h3>No hotels yet</h3>
+            <p>We're adding more hotels to this zone soon.</p>
+        </div>
+    </div>
+
+    <!-- CAFES -->
+    <div class="place-section" id="cafesSection">
+        <h3>Eat & Hang Out</h3>
+        
+        <div class="card-grid" th:if="${zone.allCafes.size() > 0}">
+            <div class="card" th:each="cafe : ${zone.allCafes}">
+                <div class="card-image">
+                    <img th:src="@{'/images/zones/placeholder.jpeg'}" th:alt="${cafe.name}">
+                    <div class="card-badge" th:text="${cafe.priceRange}"></div>
+                    <button class="card-wishlist" onclick="toggleWishlist(event)">&#9825;</button>
+                </div>
+                <div class="card-body">
+                    <h4 th:text="${cafe.name}"></h4>
+                    <div class="card-rating">
+                        <span>&#9733;</span>
+                        <span th:text="${#numbers.formatDecimal(cafe.rating, 1, 1)}"></span>
+                    </div>
+                    <p th:text="${#strings.abbreviate(cafe.description, 90)}"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="empty-state" th:if="${zone.allCafes.isEmpty()}">
+            <h3>No cafes yet</h3>
+            <p>We're adding more cafes to this zone soon.</p>
+        </div>
+    </div>
+
+    <!-- ATTRACTIONS -->
+    <div class="place-section" id="attractionsSection">
+        <h3>Explore on Weekends</h3>
+        
+        <div class="card-grid" th:if="${zone.allAttractions.size() > 0}">
+            <div class="card" th:each="attr : ${zone.allAttractions}">
+                <div class="card-image">
+                    <img th:src="@{'/images/zones/placeholder.jpeg'}" th:alt="${attr.name}">
+                    <button class="card-wishlist" onclick="toggleWishlist(event)">&#9825;</button>
+                </div>
+                <div class="card-body">
+                    <h4 th:text="${attr.name}"></h4>
+                    <div class="card-rating">
+                        <span>&#9733;</span>
+                        <span th:text="${#numbers.formatDecimal(attr.rating, 1, 1)}"></span>
+                    </div>
+                    <p th:text="${#strings.abbreviate(attr.description, 90)}"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="empty-state" th:if="${zone.allAttractions.isEmpty()}">
+            <h3>No attractions yet</h3>
+            <p>We're adding more attractions to this zone soon.</p>
+        </div>
+    </div>
+
+    <!-- BOTTOM CTA -->
+    <div style="margin-top: 70px; text-align: center; padding: 50px 40px; background: linear-gradient(135deg, #f8f9fa 0%, #eff2f5 100%); border-radius: 18px; border-top: 3px solid #667eea;">
+        <h3 style="color: #2c3e50; margin-bottom: 15px;">Explore Other Zones</h3>
+        <p style="color: #666; margin-bottom: 25px;">Discover more of Delhi's magic by visiting other zones</p>
+        <a href="/delhi" class="btn">&#8592; Back to All Zones</a>
+    </div>
+
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

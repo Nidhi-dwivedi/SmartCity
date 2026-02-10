@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Delhi Metro Guide - Everything You Need to Know | Delhi City Guide</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .metro-hero {
+            background: linear-gradient(135deg, #1a5f5e 0%, #0d4d4c 100%);
+            color: white;
+            padding: 60px 40px;
+        }
+
+        .metro-hero h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .metro-hero .tagline {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .section-block {
+            background: white;
+            border-radius: 12px;
+            padding: 35px;
+            margin: 40px 0;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #1a7f7e;
+        }
+
+        .section-title {
+            font-size: 1.6em;
+            color: #2c3e50;
+            margin: 0 0 20px 0;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 12px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .info-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-top: 3px solid #1a7f7e;
+        }
+
+        .info-card h4 {
+            color: #1a7f7e;
+            margin: 0 0 10px 0;
+        }
+
+        .info-card p {
+            color: #666;
+            margin: 0;
+            font-size: 0.95em;
+        }
+
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        .step-list li {
+            padding: 15px 20px;
+            background: #f8f9fa;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #d4af37;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .step-list li strong {
+            color: #1a7f7e;
+        }
+
+        .buddy-tip {
+            background: #e8f9f8;
+            border-left: 4px solid #1a7f7e;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            color: #2c3e50;
+            line-height: 1.7;
+        }
+
+        .buddy-tip strong {
+            color: #1a7f7e;
+        }
+
+        .fare-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin: 20px 0;
+        }
+
+        .fare-table th {
+            background: #1a7f7e;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .fare-table td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            color: #666;
+        }
+
+        .fare-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .comparison-item {
+            padding: 20px;
+            border-radius: 8px;
+            background: #f8f9fa;
+        }
+
+        .comparison-item.good {
+            border-left: 4px solid #27ae60;
+        }
+
+        .comparison-item.caution {
+            border-left: 4px solid #f39c12;
+        }
+
+        .comparison-item h4 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+
+        .comparison-item ul {
+            margin: 10px 0;
+            padding-left: 25px;
+            color: #666;
+        }
+
+        .comparison-item li {
+            margin-bottom: 8px;
+        }
+
+        .gold-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #2c3e50 0%, #1a7f7e 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .gold-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(26, 127, 126, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .metro-hero {
+                padding: 40px 20px;
+            }
+
+            .metro-hero h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<!-- HERO -->
+<div class="metro-hero">
+    <h1>🚆 Delhi Metro Guide</h1>
+    <div class="tagline">Your complete guide to the city's best-kept secret: the smooth, reliable, and cheap metro system</div>
+</div>
+
+<div class="container">
+
+    <!-- INTRO -->
+    <div class="buddy-tip">
+        <strong>🤝 City Buddy Moment:</strong> The first time you step into the Delhi Metro, you'll feel a bit lost. But trust me—within a week, you'll be navigating it like you've lived here for 5 years. It's honestly the best commute system in India. Clean, air-conditioned, fast, and super cheap. This guide will have you metro-confident in 10 minutes.
+    </div>
+
+    
+    <!-- METRO BASICS (DATA-DRIVEN) -->
+    <div class="section-block" th:if="${metroBasics != null}">
+        <h2 class="section-title">Metro Basics (Quick Start)</h2>
+        <div class="info-grid">
+            <div class="info-card" th:each="section : ${metroBasics}">
+                <h4 th:text="${section.title}"></h4>
+                <ul>
+                    <li th:each="b : ${section.bullets}" th:text="${b}"></li>
+                </ul>
+                <p th:if="${section.note}" th:text="${section.note}"></p>
+            </div>
+        </div>
+    </div><!-- SECTION 1: QUICK FACTS -->
+    <div class="section-block">
+        <h2 class="section-title">🏗️ Quick Metro Facts</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <h4>📍 Coverage</h4>
+                <p>11 lines connecting 254+ stations across Delhi, Noida, Gurgaon, and Faridabad.</p>
+            </div>
+            <div class="info-card">
+                <h4>⏰ Operating Hours</h4>
+                <p>Opens 6:00 AM. Closes 11:00 PM (most lines). Check specific line timings.</p>
+            </div>
+            <div class="info-card">
+                <h4>💰 Cost</h4>
+                <p>₹10-30 per ride. Flat rate structure. No hidden charges.</p>
+            </div>
+            <div class="info-card">
+                <h4>🚄 Speed</h4>
+                <p>Average 8-15 minutes between stations. Predictable. Reliable.</p>
+            </div>
+            <div class="info-card">
+                <h4>👥 Crowding</h4>
+                <p>Super crowded 7:30-9:30am & 6-9pm. Peaceful at 10am-1pm & 2-5pm.</p>
+            </div>
+            <div class="info-card">
+                <h4>♿ Accessibility</h4>
+                <p>Most stations have elevators. Wheelchair accessible. Women-only coaches.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 2: HOW TO USE -->
+    <div class="section-block">
+        <h2 class="section-title">🎫 How to Get a Ticket: Tokens vs Smart Cards</h2>
+        
+        <h3 style="color: #2c3e50; margin-top: 20px;">Option 1: Token (One-Time Trip)</h3>
+        <ul class="step-list">
+            <li><strong>Where:</strong> Ticket counters or automated machines at every station entrance.</li>
+            <li><strong>Cost:</strong> ₹10-30 depending on distance (machine shows price once you select destination).</li>
+            <li><strong>How:</strong> Tell the guy at counter "Station name," or tap your destination on the app/machine.</li>
+            <li><strong>Use:</strong> Take it. Tap on entry gate. Tap again on exit gate. Done.</li>
+            <li><strong>Best for:</strong> First-timers, occasional rides, one-off trips.</li>
+        </ul>
+
+        <div class="buddy-tip">
+            <strong>💡 Pro Tip:</strong> Machines are faster than counters, especially during peak hours. They accept notes and coins.
+        </div>
+
+        <h3 style="color: #2c3e50; margin-top: 30px;">Option 2: Smart Card (Cheapest & Fastest)</h3>
+        <ul class="step-list">
+            <li><strong>Cost:</strong> ₹50-200 (card itself). Load money on it. Each ride costs same as token.</li>
+            <li><strong>Get it:</strong> Any metro station customer care counter in 5 minutes. Bring ID (passport, Aadhar, anything).</li>
+            <li><strong>Reload:</strong> Counters OR automated machines. Reload ₹50-2000 at a time.</li>
+            <li><strong>Use:</strong> Tap on entry. Tap on exit. Deducted automatically. Never carry cash.</li>
+            <li><strong>Best for:</strong> Regular commuters. Lazy folks. Anyone not wanting to queue at counters daily.</li>
+        </ul>
+
+        <div class="buddy-tip">
+            <strong>💡 Smart Card Hack:</strong> Get one by Day 2. Worth it. No queues. No fumbling. Just tap and go. ₹200 upfront saves you SO much hassle.
+        </div>
+
+        <h3 style="color: #2c3e50; margin-top: 30px;">Option 3: Delhi Metro App (Newest)</h3>
+        <ul class="step-list">
+            <li><strong>Download:</strong> "Delhi Metro Rail" official app (iPhone/Android).</li>
+            <li><strong>Cost:</strong> ₹50 one-time fee. Load money into digital wallet.</li>
+            <li><strong>Use:</strong> Open app. Scan QR code at gates. Super fast. No physical card needed.</li>
+            <li><strong>Best for:</strong> Tech-savvy folks. Paperless preference. Already using digital payments.</li>
+        </ul>
+    </div>
+
+    <!-- SECTION 3: UNDERSTAND THE LINES -->
+    <div class="section-block">
+        <h2 class="section-title">🛤️ Understanding Metro Lines (You Don't Need to Memorize!)</h2>
+        <p style="color: #666; margin-bottom: 20px;">
+            Each line is named by a color. You only need to know YOUR line and maybe 2-3 connections. The rest you'll learn organically.
+        </p>
+
+        <div class="comparison-grid">
+            <div class="info-card">
+                <h4>🔵 Blue Line</h4>
+                <p><strong>Busiest & Longest.</strong> Noida to Gurgaon via Central Delhi. Most tourists use this.</p>
+            </div>
+            <div class="info-card">
+                <h4>🟨 Yellow Line</h4>
+                <p><strong>North-South Spine.</strong> Samaypur to Rajiv Chowk. Through Old Delhi. Crowded.</p>
+            </div>
+            <div class="info-card">
+                <h4>🔴 Red Line</h4>
+                <p><strong>Ghaziabad to Dilshad Garden.</strong> East Delhi favorite. New-ish. Modern trains.</p>
+            </div>
+            <div class="info-card">
+                <h4>🟢 Green Line</h4>
+                <p><strong>Inderlok to Kashmere Gate.</strong> Not as crowded. Great if you live on it.</p>
+            </div>
+            <div class="info-card">
+                <h4>🟣 Magenta Line</h4>
+                <p><strong>Corridor near Central Delhi.</strong> Newer line. Less crowded. Modern facilities.</p>
+            </div>
+            <div class="info-card">
+                <h4>🟠 Orange Line</h4>
+                <p><strong>Airport Line!</strong> Brown Street to Dwarka. Takes you to Indira Gandhi Airport.</p>
+            </div>
+        </div>
+
+        <div class="buddy-tip">
+            <strong>📱 Download App Tip:</strong> Download "Google Maps" or "Delhi Metro Map" app. Shows all stations, connections, and live train tracking. Use it to plan routes home from anywhere.
+        </div>
+    </div>
+
+    <!-- SECTION 4: NAVIGATION -->
+    <div class="section-block">
+        <h2 class="section-title">🧭 Step-by-Step: Your First Metro Ride</h2>
+        
+        <ol style="color: #666; line-height: 1.8;">
+            <li><strong>Find the nearest station:</strong> Google Maps → "Metro Stations Near Me"</li>
+            <li><strong>Know your destination:</strong> Know the station name and line color.</li>
+            <li><strong>Enter the station:</strong> Look for "Entry" signs. Go through gates.</li>
+            <li><strong>Get a ticket:</strong> Token from counter/machine OR tap smart card.</li>
+            <li><strong>Enter the platform:</strong> You'll see your line color on signs. Follow it.</li>
+            <li><strong>Wait on the platform:</strong> Signs show train direction. Make sure your train goes the right way.</li>
+            <li><strong>Board the train:</strong> Stand clear of doors (marked yellow). Don't block doors closing.</li>
+            <li><strong>Count stations or use app:</strong> Keep track or check phone. Know when to get down.</li>
+            <li><strong>Exit the train:</strong> Let people out first. Then move.</li>
+            <li><strong>Exit the station:</strong> Tap card/token again at exit gate. You'll hear a beep.</li>
+            <li><strong>Follow exit signs:</strong> You'll emerge wherever you need to be.</li>
+        </ol>
+
+        <div class="buddy-tip" style="margin-top: 30px;">
+            <strong>🚨 Real Talk:</strong> Your first ride will feel confusing. That's normal. By ride 5, it's automatic. Locals don't look at signs. Neither will you soon.
+        </div>
+    </div>
+
+    <!-- SECTION 5: PEAK HOURS & SAFETY -->
+    <div class="section-block">
+        <h2 class="section-title">⏰ Peak Hours Warning (Avoid If Possible)</h2>
+
+        <div class="comparison-grid">
+            <div class="comparison-item caution">
+                <h4>🚨 Avoid: 7:30-9:30 AM</h4>
+                <ul>
+                    <li>Office rush. Packed like sardines.</li>
+                    <li>Pick-pocketing is real. Watch your phone/wallet.</li>
+                    <li>Delays due to overcrowding.</li>
+                    <li>Expect to not get a seat (ever).</li>
+                </ul>
+            </div>
+            <div class="comparison-item caution">
+                <h4>🚨 Avoid: 5:30-9:30 PM</h4>
+                <ul>
+                    <li>Office exit rush. Crowded again.</li>
+                    <li>But vibe is better (people are happy, going out).</li>
+                    <li>If you go out to eat, this is party time.</li>
+                    <li>Expect crowds, but it's worth it.</li>
+                </ul>
+            </div>
+            <div class="comparison-item good">
+                <h4>✅ Best: 10 AM - 1 PM</h4>
+                <ul>
+                    <li>Golden zone! Empty trains.</li>
+                    <li>Sit down guaranteed.</li>
+                    <li>Perfect for exploring the city.</li>
+                    <li>Super chill vibe.</li>
+                </ul>
+            </div>
+            <div class="comparison-item good">
+                <h4>✅ Best: 2-4 PM</h4>
+                <ul>
+                    <li>Afternoon quiet time.</li>
+                    <li>Great for errands or day trips.</li>
+                    <li>Minimal crowds.</li>
+                    <li>A-grade commute experience.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 6: PRO SAFETY TIPS -->
+    <div class="section-block">
+        <h2 class="section-title">🛡️ Safety & Solo Travel Tips</h2>
+
+        <h3 style="color: #2c3e50; margin: 20px 0 15px 0;">For Women Commuters</h3>
+        <ul class="step-list">
+            <li><strong>Women-Only Coaches:</strong> Every train has 2-3 coaches marked "Women Only" (first/last coaches). Use them, especially during peak hours. No shame, it's literally designed for you.</li>
+            <li><strong>Safety in numbers:</strong> Travel with friends when possible, especially late evening.</li>
+            <li><strong>Trust your gut:</strong> If someone's behavior seems off, move coaches. Change your spot. It's okay to be rude here.</li>
+            <li><strong>Headphones tips:</strong> Keep volume at level where you can hear your surroundings. Situational awareness matters.</li>
+        </ul>
+
+        <h3 style="color: #2c3e50; margin: 20px 0 15px 0;">For Everyone</h3>
+        <ul class="step-list">
+            <li><strong>Pickpocketing in peak hours:</strong> Seriously. Keep wallet/phone close. Use crossbody bag. Never back pocket.</li>
+            <li><strong>Don't sleep on the train:</strong> If commuting long distance, stay alert. Thieves target sleeping people.</li>
+            <li><strong>Respect the platform warning:</strong> Yellow line on platform = don't go beyond this. Trains are fast.</li>
+            <li><strong>Don't block doors:</strong> Aggressive locals will tell you off. Let people exit first, then board. It's a system.</li>
+            <li><strong>No eating on metro:</strong> It's a rule (mostly ignored), but security takes it seriously. Stick to water.</li>
+        </ul>
+    </div>
+
+    <!-- SECTION 7: FARE EXPLANATION -->
+    <div class="section-block">
+        <h2 class="section-title">💰 Fare Structure (Super Simple)</h2>
+
+        <table class="fare-table">
+            <thead>
+                <tr>
+                    <th>Distance</th>
+                    <th>Fare (Token)</th>
+                    <th>Smart Card (Slight Discount)</th>
+                    <th>Example Route</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Up to 2 stations</strong></td>
+                    <td>₹10</td>
+                    <td>₹10</td>
+                    <td>Rajiv Chowk to Patel Chowk</td>
+                </tr>
+                <tr>
+                    <td><strong>3-6 stations</strong></td>
+                    <td>₹15</td>
+                    <td>₹14</td>
+                    <td>Karol Bagh to Dwarka Sec 21</td>
+                </tr>
+                <tr>
+                    <td><strong>7-12 stations</strong></td>
+                    <td>₹20</td>
+                    <td>₹19</td>
+                    <td>Delhi Airport to Rajiv Chowk</td>
+                </tr>
+                <tr>
+                    <td><strong>13+ stations</strong></td>
+                    <td>₹30</td>
+                    <td>₹28</td>
+                    <td>Noida City Center to Gurgaon</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="buddy-tip">
+            <strong>💡 Pro Math:</strong> ₹10 ride × 20 days commute = ₹200/month. (Other cities? ₹1000+). THAT'S the deal here.
+        </div>
+    </div>
+
+    <!-- SECTION 8: COMMON MISTAKES -->
+    <div class="section-block">
+        <h2 class="section-title">❌ Common Newbie Mistakes (Don't Do These)</h2>
+
+        <ul class="step-list">
+            <li><strong>Not tapping on exit:</strong> You MUST tap your card/token on exit. Weird things happen if you don't. Charges keep running.</li>
+            <li><strong>Getting on wrong line:</strong> Check the signage. Blue line and Green line share some stations but go different directions. One mistake = 20 min detour!</li>
+            <li><strong>Standing between doors:</strong> Gets awkward fast. Stand to the side. Let people in/out.</li>
+            <li><strong>Expecting AC on crowded metro:</strong> AC exists, but in peak hours, you're packed in. Don't expect comfort. It's a sacrifice.</li>
+            <li><strong>Not knowing the next station:</strong> Listen for announcements (Hindi & English). Ask fellow passengers if unsure.</li>
+            <li><strong>Losing your smart card:</strong> Happened to many. Make a note of your card number somewhere. Customer care can refund balance.</li>
+        </ul>
+    </div>
+
+    <!-- SECTION 9: CONNECTING TO OTHER TRANSPORT -->
+    <div class="section-block">
+        <h2 class="section-title">🔀 Connecting to Other Transport (Autos, Buses, Bikes)</h2>
+
+        <p style="color: #666; margin-bottom: 20px;">
+            <strong>Metro doesn't go everywhere.</strong> You'll often need a short auto/bus ride to reach your actual destination.
+        </p>
+
+        <ul class="step-list">
+            <li><strong>Auto from metro:</strong> Every station exit has autos. Haggle or use Uber/Ola. Usually ₹30-80 for short hops.</li>
+            <li><strong>Bus connections:</strong> Many bus stands at/near metro stations. Ask locals at station exit.</li>
+            <li><strong>Bike rentals:</strong> Vahan, Bounce, Youla—Electric bikes near metro stations. ₹50-100 per hour. Great for short trips.</li>
+        </ul>
+    </div>
+
+    <!-- SECTION 10: APPS & RESOURCES -->
+    <div class="section-block">
+        <h2 class="section-title">📱 Must-Have Apps & Resources</h2>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h4>Google Maps</h4>
+                <p>Shows metro routes, stations, timings, and real-time train info. Use this to plan every trip.</p>
+            </div>
+            <div class="info-card">
+                <h4>Delhi Metro App</h4>
+                <p>Official app. Live train tracking. Station info. Helpful for real-time delays.</p>
+            </div>
+            <div class="info-card">
+                <h4>Delhi Metro Rail</h4>
+                <p>Another version. Shows line maps, stations, and FAQs. Offline map download available.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FINAL CTA -->
+    <div style="background: linear-gradient(135deg, #2c3e50 0%, #1a7f7e 100%); color: white; padding: 50px 40px; border-radius: 12px; text-align: center; margin-top: 60px; margin-bottom: 40px;">
+        <h2 style="color: white; margin-bottom: 15px;">Master the Metro Today!</h2>
+        <p>You're ready. Go get that smart card. Take a ride. You'll be a pro by Friday.</p>
+        <a href="/commute" class="gold-btn" style="background: white; color: #2c3e50;">← Back to Commute Hub</a>
+    </div>
+
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>
+
+
+

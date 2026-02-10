@@ -1,0 +1,110 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Explore Zones | SmartCity Delhi</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<div class="container">
+    <div class="zone-hub-hero">
+        <h1>Explore Delhi & NCR Zones</h1>
+        <p>Delhi is more than the core city. We group zones by daily-life reality so your choices are clear and honest.</p>
+        <div class="zone-hub-actions">
+            <a class="btn" href="/new-to-city/where-to-live">Help Me Pick</a>
+            <a class="btn secondary" href="/commute">Commute Reality</a>
+        </div>
+    </div>
+
+    <section id="delhi" class="zone-hub-section" th:if="${hasDelhiCore}">
+        <div class="zone-hub-header">
+            <h2>Delhi (Core)</h2>
+            <p class="subtitle">These zones are inside Delhi and define daily city life.</p>
+        </div>
+        <div class="card-grid">
+            <div class="card zone-card"
+                 th:each="zone : ${zones}"
+                 th:if="${zone.zoneType != null && zone.zoneType.name() == 'DELHI_CORE'}">
+                <div class="card-image">
+                    <img th:src="@{'/images/zones/' + ${#strings.toLowerCase(zone.name).replace(' ', '-')} + '.jpeg'}"
+                         th:alt="${zone.name}">
+                </div>
+                <div class="card-body">
+                    <h4 th:text="${zone.name}"></h4>
+                    <p class="subtitle" th:if="${zone.tagline}" th:text="${zone.tagline}"></p>
+                    <p th:text="${#strings.abbreviate(zone.description, 120)}"></p>
+                    <div class="mini-row" th:if="${zone.bestFor}"><strong>Best for:</strong> <span th:text="${zone.bestFor}"></span></div>
+                    <div class="mini-row" th:if="${zone.commuteReality}"><strong>Commute:</strong> <span th:text="${zone.commuteReality}"></span></div>
+                    <a class="btn" th:href="@{'/delhi/' + ${#strings.toLowerCase(zone.name).replace(' ', '-')}}">Explore Zone</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="zone-hub-section" th:if="${!hasDelhiCore}">
+        <div class="zone-hub-header">
+            <h2>Delhi (Core)</h2>
+            <p class="subtitle">No core zones yet. Run the updated `populate_db.sql` to load them.</p>
+        </div>
+    </section>
+
+    <section id="ncr" class="zone-hub-section" th:if="${hasNcr}">
+        <div class="zone-hub-header">
+            <h2>Delhi Commuter Belt (NCR)</h2>
+            <p class="subtitle">These areas feel like Delhi because people commute daily by metro, cab, and bus.</p>
+        </div>
+        <div class="card-grid">
+            <div class="card zone-card"
+                 th:each="zone : ${zones}"
+                 th:if="${zone.zoneType != null && zone.zoneType.name() == 'NCR_COMMUTER'}">
+                <div class="card-image">
+                    <img th:src="@{'/images/zones/' + ${#strings.toLowerCase(zone.name).replace(' ', '-')} + '.jpeg'}"
+                         th:alt="${zone.name}">
+                </div>
+                <div class="card-body">
+                    <span class="zone-badge ncr">NCR • Daily Commute</span>
+                    <h4 th:text="${zone.name}"></h4>
+                    <p class="subtitle" th:if="${zone.tagline}" th:text="${zone.tagline}"></p>
+                    <p th:text="${#strings.abbreviate(zone.description, 120)}"></p>
+                    <div class="mini-row" th:if="${zone.bestFor}"><strong>Best for:</strong> <span th:text="${zone.bestFor}"></span></div>
+                    <div class="mini-row" th:if="${zone.commuteReality}"><strong>Commute:</strong> <span th:text="${zone.commuteReality}"></span></div>
+                    <a class="btn" th:href="@{'/delhi/' + ${#strings.toLowerCase(zone.name).replace(' ', '-')}}">Explore Zone</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="zone-hub-section" th:if="${!hasNcr}">
+        <div class="zone-hub-header">
+            <h2>Delhi Commuter Belt (NCR)</h2>
+            <p class="subtitle">No NCR zones found. Add `zone_type = NCR_COMMUTER` in the database.</p>
+        </div>
+    </section>
+
+    <section id="uncategorized" class="zone-hub-section" th:if="${hasUncategorized}">
+        <div class="zone-hub-header">
+            <h2>Uncategorized Zones</h2>
+            <p class="subtitle">These zones are missing a category in the database. Add zone_type to fix grouping.</p>
+        </div>
+        <div class="card-grid">
+            <div class="card zone-card"
+                 th:each="zone : ${zones}"
+                 th:if="${zone.zoneType == null}">
+                <div class="card-image">
+                    <img th:src="@{'/images/zones/' + ${#strings.toLowerCase(zone.name).replace(' ', '-')} + '.jpeg'}"
+                         th:alt="${zone.name}">
+                </div>
+                <div class="card-body">
+                    <h4 th:text="${zone.name}"></h4>
+                    <p class="subtitle" th:if="${zone.tagline}" th:text="${zone.tagline}"></p>
+                    <p th:text="${#strings.abbreviate(zone.description, 120)}"></p>
+                    <a class="btn" th:href="@{'/delhi/' + ${#strings.toLowerCase(zone.name).replace(' ', '-')}}">Explore Zone</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>
